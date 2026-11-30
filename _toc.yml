@@ -6,10 +6,10 @@ parts:
 - caption: Math & FP/Language
   numbered: false
   chapters:
-  - file: Course_Lean  
-  - file: Cryptohack
-  - file: past/Course_MCM
   - file: Course_Math_Unifying
+  - file: Course_Lean  
+  - file: past/Course_MCM
+  - file: Cryptohack
   - file: PE140 
   - file: PE1000 
   - file: PE_tags
