@@ -65,8 +65,8 @@
     <script src="_static/mermaid-init.js?v=512eb59e"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Project Euler 1-140" href="PE140.html" />
-    <link rel="prev" title="Math4Quantum" href="past/Course_MCM.html" />
+    <link rel="next" title="Lean" href="Course_Lean.html" />
+    <link rel="prev" title="Introduction" href="intro.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -180,10 +180,6 @@
         </ul>
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Math &amp; FP/Language</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="Course_Lean.html">Lean</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Cryptohack.html">Cryptohack</a></li>
-
-<li class="toctree-l1"><a class="reference internal" href="past/Course_MCM.html">Math4Quantum</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Math Unifying</a></li>
 
 
@@ -191,6 +187,9 @@
 
 
 
+<li class="toctree-l1"><a class="reference internal" href="Course_Lean.html">Lean</a></li>
+<li class="toctree-l1"><a class="reference internal" href="past/Course_MCM.html">Math4Quantum</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Cryptohack.html">Cryptohack</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PE140.html">Project Euler 1-140</a></li>
 
 <li class="toctree-l1"><a class="reference internal" href="PE1000.html">Project Euler 141-</a></li>
@@ -374,6 +373,7 @@ document.write(`
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Math Unifying</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lectures-number-theory-cryptography">lectures - Number Theory &amp; Cryptography</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lectures-integration">lectures - Integration</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lectures-analysis-topology">lectures - Analysis &amp; Topology</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lectures-graph-theory">lectures - Graph Theory</a></li>
@@ -574,18 +574,206 @@ document.write(`
                   
   <section id="math-unifying">
 <h1>Math Unifying<a class="headerlink" href="#math-unifying" title="Link to this heading">#</a></h1>
+<section id="lectures-number-theory-cryptography">
+<h2>lectures - Number Theory &amp; Cryptography<a class="headerlink" href="#lectures-number-theory-cryptography" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Modular arithmetic</p>
+<ul>
+<li><p>Definition: <span class="math notranslate nohighlight">\(a\equiv b(\mod n)\)</span> when <span class="math notranslate nohighlight">\(n|(a-b)\)</span></p></li>
+<li><p>Variables <span class="math notranslate nohighlight">\(p\)</span> are usually prime.</p></li>
+<li><p>Identities</p>
+<ul>
+<li><p><span class="math notranslate nohighlight">\(n\equiv0(\mod n)\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(a\equiv b(\mod n)\implies a+k\equiv b+k(\mod n)\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(a\equiv b(\mod n)\implies ka\equiv kb(\mod n)\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(a\equiv b(\mod n)\implies a^k\equiv b^k(\mod n)\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(ka\equiv kb(\mod n)\)</span> and <span class="math notranslate nohighlight">\(\gcd(k,n)=1\implies a\equiv b(\mod n)\)</span></p></li>
+<li><p>Modular inverse: If <span class="math notranslate nohighlight">\(p\)</span> is prime, <span class="math notranslate nohighlight">\(\forall a, p\not|a\implies\exists b, ab\equiv1(\mod p)\)</span></p></li>
+</ul>
+</li>
+<li><p>Fermat’s Little Theorem: <span class="math notranslate nohighlight">\(a^p\equiv a(\mod p)\)</span></p></li>
+<li><p>Wilson’s Theorem: <span class="math notranslate nohighlight">\((p-1)!\equiv-1(\mod p)\)</span></p></li>
+<li><p>Totient: <span class="math notranslate nohighlight">\(\phi(n)\)</span> is the count of <span class="math notranslate nohighlight">\(k&lt;n\)</span> such that <span class="math notranslate nohighlight">\(gcd(k,n)=1\)</span> or <span class="math notranslate nohighlight">\(k,n\)</span> are coprime.</p>
+<ul>
+<li><p><span class="math notranslate nohighlight">\(\phi(n)=n\prod_{p|n}(1-\frac1p)\)</span></p></li>
+<li><p>Multiplicative rule: <span class="math notranslate nohighlight">\(gcd(a,b)=1\implies\phi(ab)=\phi(a)\phi(b)\)</span></p></li>
+<li><p>Prime powers: <span class="math notranslate nohighlight">\(\phi(p^k)=p^k-p^{k-1}=p^k(1-\frac1p)\)</span></p></li>
+</ul>
+</li>
+<li><p>Euler’s Totient Theorem: <span class="math notranslate nohighlight">\(gcd(a,n)=1\implies a^{\phi(n)}\equiv1(\mod n)\)</span></p></li>
+</ul>
+</li>
+<li><p>CRT &amp; Bezout’s Identity</p>
+<ul>
+<li><p>skip</p></li>
+</ul>
+</li>
+<li><p>Quadratic residues</p>
+<ul>
+<li><p>skip</p></li>
+</ul>
+</li>
+<li><p>Cryptography</p>
+<ul>
+<li><p>[skipped]</p></li>
+</ul>
+</li>
+<li><p>RSA</p>
+<ul>
+<li><p>[skip]</p></li>
+</ul>
+</li>
+<li><p>DH</p>
+<ul>
+<li><p>[skip]</p></li>
+</ul>
+</li>
+<li><p>Attacks</p>
+<ul>
+<li><p>Small M</p>
+<ul>
+<li><p>If the message <span class="math notranslate nohighlight">\(m\)</span> is very small, we can just take a root for small exponents such as <span class="math notranslate nohighlight">\(e=3\)</span>.</p></li>
+</ul>
+</li>
+<li><p>Hastad’s attack</p>
+<ul>
+<li><p>We encrypt the same message <span class="math notranslate nohighlight">\(m\)</span> to 3 recipients using the same exponent <span class="math notranslate nohighlight">\(e\)</span> and public keys <span class="math notranslate nohighlight">\(N_1,N_2,N_3\)</span></p></li>
+<li><p>Broadcast <span class="math notranslate nohighlight">\([c_1,c_2,c_3]\)</span></p></li>
+<li><p>If <span class="math notranslate nohighlight">\(e=3\)</span>(common), find <span class="math notranslate nohighlight">\(x=m^3(\mod N_1N_2N_3)\)</span> using CRT</p></li>
+<li><p>Evaluate <span class="math notranslate nohighlight">\(m=\sqrt[3]x\)</span></p></li>
+</ul>
+</li>
+<li><p>Franklin-Reiter attack</p>
+<ul>
+<li><p>Encrypt the different messages <span class="math notranslate nohighlight">\(m_1,m_2\)</span> related by a polynomial <span class="math notranslate nohighlight">\(f(x)\)</span> such that <span class="math notranslate nohighlight">\(f(m_1)=m_2\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(g_1(x)=x^e-c_1\)</span>, <span class="math notranslate nohighlight">\(g_2(x)=f(x)^e-c_2\)</span></p></li>
+<li><p>Note that <span class="math notranslate nohighlight">\(g_1(m_1)=g_2(m_1)=0\)</span></p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<div><p>Hastad’s attack example(Endless Emails challenge, RSA section, Cryptohack)</p>
+</div></blockquote>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/usr/bin/env python3</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">Crypto.Util.number</span><span class="w"> </span><span class="kn">import</span> <span class="n">bytes_to_long</span><span class="p">,</span> <span class="n">getPrime</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">secret</span><span class="w"> </span><span class="kn">import</span> <span class="n">messages</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">RSA_encrypt</span><span class="p">(</span><span class="n">message</span><span class="p">):</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">bytes_to_long</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">getPrime</span><span class="p">(</span><span class="mi">1024</span><span class="p">)</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">getPrime</span><span class="p">(</span><span class="mi">1024</span><span class="p">)</span>
+    <span class="n">N</span> <span class="o">=</span> <span class="n">p</span> <span class="o">*</span> <span class="n">q</span>
+    <span class="n">e</span> <span class="o">=</span> <span class="mi">3</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">N</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">c</span>
+
+
+<span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">messages</span><span class="p">:</span>
+    <span class="n">N</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="n">RSA_encrypt</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"n = </span><span class="si">{</span><span class="n">N</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"e = </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"c = </span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">n1</span> <span class="o">=</span> <span class="mi">14528915758150659907677315938876872514853653132820394367681510019000469589767908107293777996420037715293478868775354645306536953789897501630398061779084810058931494642860729799059325051840331449914529594113593835549493208246333437945551639983056810855435396444978249093419290651847764073607607794045076386643023306458718171574989185213684263628336385268818202054811378810216623440644076846464902798568705083282619513191855087399010760232112434412274701034094429954231366422968991322244343038458681255035356984900384509158858007713047428143658924970374944616430311056440919114824023838380098825914755712289724493770021</span>
+<span class="n">e</span> <span class="o">=</span> <span class="mi">3</span>     <span class="c1"># 3 ct is enough</span>
+<span class="n">c1</span> <span class="o">=</span> <span class="mi">6965891612987861726975066977377253961837139691220763821370036576350605576485706330714192837336331493653283305241193883593410988132245791554283874785871849223291134571366093850082919285063130119121338290718389659761443563666214229749009468327825320914097376664888912663806925746474243439550004354390822079954583102082178617110721589392875875474288168921403550415531707419931040583019529612270482482718035497554779733578411057633524971870399893851589345476307695799567919550426417015815455141863703835142223300228230547255523815097431420381177861163863791690147876158039619438793849367921927840731088518955045807722225</span>
+
+<span class="n">n2</span> <span class="o">=</span> <span class="mi">20463913454649855046677206889944639231694511458416906994298079596685813354570085475890888433776403011296145408951323816323011550738170573801417972453504044678801608709931200059967157605416809387753258251914788761202456830940944486915292626560515250805017229876565916349963923702612584484875113691057716315466239062005206014542088484387389725058070917118549621598629964819596412564094627030747720659155558690124005400257685883230881015636066183743516494701900125788836869358634031031172536767950943858472257519195392986989232477630794600444813136409000056443035171453870906346401936687214432176829528484662373633624123</span>
+<span class="n">c2</span> <span class="o">=</span> <span class="mi">5109363605089618816120178319361171115590171352048506021650539639521356666986308721062843132905170261025772850941702085683855336653472949146012700116070022531926476625467538166881085235022484711752960666438445574269179358850309578627747024264968893862296953506803423930414569834210215223172069261612934281834174103316403670168299182121939323001232617718327977313659290755318972603958579000300780685344728301503641583806648227416781898538367971983562236770576174308965929275267929379934367736694110684569576575266348020800723535121638175505282145714117112442582416208209171027273743686645470434557028336357172288865172</span>
+
+<span class="n">n3</span> <span class="o">=</span> <span class="mi">19402640770593345339726386104915705450969517850985511418263141255686982818547710008822417349818201858549321868878490314025136645036980129976820137486252202687238348587398336652955435182090722844668488842986318211649569593089444781595159045372322540131250208258093613844753021272389255069398553523848975530563989367082896404719544411946864594527708058887475595056033713361893808330341623804367785721774271084389159493974946320359512776328984487126583015777989991635428744050868653379191842998345721260216953918203248167079072442948732000084754225272238189439501737066178901505257566388862947536332343196537495085729147</span>
+<span class="n">c3</span> <span class="o">=</span> <span class="mi">5603386396458228314230975500760833991383866638504216400766044200173576179323437058101562931430558738148852367292802918725271632845889728711316688681080762762324367273332764959495900563756768440309595248691744845766607436966468714038018108912467618638117493367675937079141350328486149333053000366933205635396038539236203203489974033629281145427277222568989469994178084357460160310598260365030056631222346691527861696116334946201074529417984624304973747653407317290664224507485684421999527164122395674469650155851869651072847303136621932989550786722041915603539800197077294166881952724017065404825258494318993054344153</span>
+
+<span class="n">n4</span> <span class="o">=</span> <span class="mi">12005639978012754274325188681720834222130605634919280945697102906256738419912110187245315232437501890545637047506165123606573171374281507075652554737014979927883759915891863646221205835211640845714836927373844277878562666545230876640830141637371729405545509920889968046268135809999117856968692236742804637929866632908329522087977077849045608566911654234541526643235586433065170392920102840518192803854740398478305598092197183671292154743153130012885747243219372709669879863098708318993844005566984491622761795349455404952285937152423145150066181043576492305166964448141091092142224906843816547235826717179687198833961</span>
+<span class="n">c4</span> <span class="o">=</span> <span class="mi">1522280741383024774933280198410525846833410931417064479278161088248621390305797210285777845359812715909342595804742710152832168365433905718629465545306028275498667935929180318276445229415104842407145880223983428713335709038026249381363564625791656631137936935477777236936508600353416079028339774876425198789629900265348122040413865209592074731028757972968635601695468594123523892918747882221891834598896483393711851510479989203644477972694520237262271530260496342247355761992646827057846109181410462131875377404309983072358313960427035348425800940661373272947647516867525052504539561289941374722179778872627956360577</span>
+
+
+<span class="n">n5</span> <span class="o">=</span> <span class="mi">17795451956221451086587651307408104001363221003775928432650752466563818944480119932209305765249625841644339021308118433529490162294175590972336954199870002456682453215153111182451526643055812311071588382409549045943806869173323058059908678022558101041630272658592291327387549001621625757585079662873501990182250368909302040015518454068699267914137675644695523752851229148887052774845777699287718342916530122031495267122700912518207571821367123013164125109174399486158717604851125244356586369921144640969262427220828940652994276084225196272504355264547588369516271460361233556643313911651916709471353368924621122725823</span>
+<span class="n">c5</span> <span class="o">=</span> <span class="mi">8752507806125480063647081749506966428026005464325535765874589376572431101816084498482064083887400646438977437273700004934257274516197148448425455243811009944321764771392044345410680448204581679548854193081394891841223548418812679441816502910830861271884276608891963388657558218620911858230760629700918375750796354647493524576614017731938584618983084762612414591830024113057983483156974095503392359946722756364412399187910604029583464521617256125933111786441852765229820406911991809039519015434793656710199153380699319611499255869045311421603167606551250174746275803467549814529124250122560661739949229005127507540805</span>
+
+
+<span class="n">n6</span> <span class="o">=</span> <span class="mi">25252721057733555082592677470459355315816761410478159901637469821096129654501579313856822193168570733800370301193041607236223065376987811309968760580864569059669890823406084313841678888031103461972888346942160731039637326224716901940943571445217827960353637825523862324133203094843228068077462983941899571736153227764822122334838436875488289162659100652956252427378476004164698656662333892963348126931771536472674447932268282205545229907715893139346941832367885319597198474180888087658441880346681594927881517150425610145518942545293750127300041942766820911120196262215703079164895767115681864075574707999253396530263</span>
+<span class="n">c6</span> <span class="o">=</span> <span class="mi">23399624135645767243362438536844425089018405258626828336566973656156553220156563508607371562416462491581383453279478716239823054532476006642583363934314982675152824147243749715830794488268846671670287617324522740126594148159945137948643597981681529145611463534109482209520448640622103718682323158039797577387254265854218727476928164074249568031493984825273382959147078839665114417896463735635546290504843957780546550577300001452747760982468547756427137284830133305010038339400230477403836856663883956463830571934657200851598986174177386323915542033293658596818231793744261192870485152396793393026198817787033127061749</span>
+
+
+<span class="n">n7</span> <span class="o">=</span> <span class="mi">19833203629283018227011925157509157967003736370320129764863076831617271290326613531892600790037451229326924414757856123643351635022817441101879725227161178559229328259469472961665857650693413215087493448372860837806619850188734619829580286541292997729705909899738951228555834773273676515143550091710004139734080727392121405772911510746025807070635102249154615454505080376920778703360178295901552323611120184737429513669167641846902598281621408629883487079110172218735807477275590367110861255756289520114719860000347219161944020067099398239199863252349401303744451903546571864062825485984573414652422054433066179558897</span>
+<span class="n">c7</span> <span class="o">=</span> <span class="mi">15239683995712538665992887055453717247160229941400011601942125542239446512492703769284448009141905335544729440961349343533346436084176947090230267995060908954209742736573986319254695570265339469489948102562072983996668361864286444602534666284339466797477805372109723178841788198177337648499899079471221924276590042183382182326518312979109378616306364363630519677884849945606288881683625944365927809405420540525867173639222696027472336981838588256771671910217553150588878434061862840893045763456457939944572192848992333115479951110622066173007227047527992906364658618631373790704267650950755276227747600169403361509144</span>
+
+<span class="n">c_lst</span><span class="o">=</span><span class="p">[</span><span class="n">c1</span><span class="p">,</span><span class="n">c2</span><span class="p">,</span><span class="n">c3</span><span class="p">,</span><span class="n">c4</span><span class="p">,</span><span class="n">c5</span><span class="p">,</span><span class="n">c6</span><span class="p">,</span><span class="n">c7</span><span class="p">]</span>
+<span class="n">n_lst</span><span class="o">=</span><span class="p">[</span><span class="n">n1</span><span class="p">,</span><span class="n">n2</span><span class="p">,</span><span class="n">n3</span><span class="p">,</span><span class="n">n4</span><span class="p">,</span><span class="n">n5</span><span class="p">,</span><span class="n">n6</span><span class="p">,</span><span class="n">n7</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">m1</span><span class="p">,</span><span class="n">ct1</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">n_lst</span><span class="p">,</span><span class="n">c_lst</span><span class="p">):</span>   <span class="c1"># actually, only 3 of these are the same:(</span>
+    <span class="k">for</span> <span class="n">m2</span><span class="p">,</span><span class="n">ct2</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">n_lst</span><span class="p">,</span><span class="n">c_lst</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">m3</span><span class="p">,</span><span class="n">ct3</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">n_lst</span><span class="p">,</span><span class="n">c_lst</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">m1</span><span class="o">!=</span><span class="n">m2</span><span class="o">!=</span><span class="n">m3</span><span class="o">!=</span><span class="n">m1</span><span class="p">:</span> <span class="k">continue</span>
+            <span class="n">x</span><span class="o">=</span><span class="n">crt</span><span class="p">([</span><span class="n">ct1</span><span class="p">,</span><span class="n">ct2</span><span class="p">,</span><span class="n">ct3</span><span class="p">],[</span><span class="n">m1</span><span class="p">,</span><span class="n">m2</span><span class="p">,</span><span class="n">m3</span><span class="p">])</span>
+            <span class="n">m</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="o">^</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">3</span><span class="p">))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">long_to_bytes</span><span class="p">(</span><span class="n">m</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<blockquote>
+<div><p>Franklin-Reiter attack example</p>
+</div></blockquote>
+<ul class="simple">
+<li><p>fill with bespoke padding solution</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Signing Server</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pwn</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span> <span class="c1"># pip install pwntools</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="n">HOST</span> <span class="o">=</span> <span class="s2">"socket.cryptohack.org"</span>
+<span class="n">PORT</span> <span class="o">=</span> <span class="mi">13374</span>
+
+<span class="n">r</span> <span class="o">=</span> <span class="n">remote</span><span class="p">(</span><span class="n">HOST</span><span class="p">,</span> <span class="n">PORT</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">json_recv</span><span class="p">():</span>
+    <span class="n">line</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">decode</span><span class="p">())</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">json_send</span><span class="p">(</span><span class="n">hsh</span><span class="p">):</span>
+    <span class="n">request</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">hsh</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span>
+    <span class="n">r</span><span class="o">.</span><span class="n">sendline</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
+
+<span class="c1"># edit below for different challenges</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">readline</span><span class="p">())</span>
+<span class="n">json_send</span><span class="p">({</span><span class="s2">"option"</span><span class="p">:</span><span class="s2">"get_pubkey"</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">readline</span><span class="p">())</span>
+<span class="n">json_send</span><span class="p">({</span><span class="s2">"option"</span><span class="p">:</span><span class="s2">"get_secret"</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">readline</span><span class="p">())</span>
+<span class="n">json_send</span><span class="p">({</span><span class="s2">"option"</span><span class="p">:</span><span class="s2">"sign"</span><span class="p">,</span><span class="s2">"msg"</span><span class="p">:</span><span class="s2">"2"</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">readline</span><span class="p">())</span>
+<span class="n">json_send</span><span class="p">({</span><span class="s2">"option"</span><span class="p">:</span><span class="s2">"sign"</span><span class="p">,</span><span class="s2">"msg"</span><span class="p">:</span><span class="s2">"4"</span><span class="p">})</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
 <section id="lectures-integration">
 <h2>lectures - Integration<a class="headerlink" href="#lectures-integration" title="Link to this heading">#</a></h2>
-<ul>
-<li><p><span class="math notranslate nohighlight">\(\lfloor\rfloor\)</span>(floor) and <span class="math notranslate nohighlight">\(\lceil\rceil\)</span>(ceiling) integration</p>
 <ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\lfloor\rfloor\)</span>(floor) and <span class="math notranslate nohighlight">\(\lceil\rceil\)</span>(ceiling) integration</p>
+<ul>
 <li><p>To separate different ranges with different <span class="math notranslate nohighlight">\(\lfloor\rfloor\)</span>/<span class="math notranslate nohighlight">\(\lceil\rceil\)</span>, separate the integral into a summation of integrals.</p></li>
 <li><p>The integrals should now be easy to evaluate as it is a constant value.</p></li>
 <li><p>Then apply summation formulas to obtain the final result.</p></li>
 </ul>
 </li>
 <li><p>Symmetry</p>
-<ul class="simple">
+<ul>
 <li><p>We can reflect the integral around the midpoint for definite integrals.</p></li>
 <li><p>King’s rule: <span class="math notranslate nohighlight">\(\large\int_a^bf(x)dx=\int_a^bf(a+b-x)dx\)</span></p></li>
 <li><p>Queen’s rule: <span class="math notranslate nohighlight">\(\large\int_0^{2a}f(x)dx=\int_0^a(f(x)+f(2a-x))dx\)</span></p></li>
@@ -598,7 +786,7 @@ document.write(`
 </ul>
 </li>
 <li><p>Feynman method</p>
-<ul class="simple">
+<ul>
 <li><p>More info in MCM</p></li>
 <li><p>Let the integral be <span class="math notranslate nohighlight">\(I\)</span></p></li>
 <li><p>First pick a constant to replace with a parameter(can be introduced <span class="math notranslate nohighlight">\(0\)</span>/<span class="math notranslate nohighlight">\(1\)</span>) <span class="math notranslate nohighlight">\(t\)</span> to differentiate under the integral sign.</p>
@@ -611,7 +799,24 @@ document.write(`
 <li><p>Substitute the replaced <span class="math notranslate nohighlight">\(t\)</span> to find the result.</p></li>
 </ul>
 </li>
-<li><h2 class="rubric" id="gamma-beta-functions"><span class="math notranslate nohighlight">\(\Gamma\)</span> &amp; <span class="math notranslate nohighlight">\(\Beta\)</span> functions</h2>
+<li><p><span class="math notranslate nohighlight">\(\Gamma\)</span> &amp; <span class="math notranslate nohighlight">\(\Beta\)</span> functions</p>
+<ul>
+<li><p><span class="math notranslate nohighlight">\(\large\Gamma(z)=\int_0^\infty t^{z-1}e^{-t}dt\)</span></p>
+<ul>
+<li><p><span class="math notranslate nohighlight">\(\Gamma(n+1)=n!,n\in\N\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\Gamma(\frac12)=\sqrt{\pi}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\Gamma(n+1)=n\Gamma(n)\)</span></p></li>
+</ul>
+</li>
+<li><p><span class="math notranslate nohighlight">\(\large\Beta(m,n)=\int_0^1x^{m-1}(1-x)^{n-1}dx,m,n&gt;0\)</span></p>
+<ul>
+<li><p><span class="math notranslate nohighlight">\(\Beta(m,n)=\Beta(n,m)\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\Beta(m,n)=\frac{\Gamma(m)\Gamma(n)}{\Gamma(m+n)}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\Beta(m+1,n)=\frac m{m+n}B(m,n)\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\large\Beta(m,n)=\int_0^\infty\frac{x^{m-1}}{(1+x)^{m+n}}dx\)</span></p></li>
+</ul>
+</li>
+</ul>
 </li>
 </ul>
 </section>
@@ -1687,15 +1892,67 @@ flowchart LR
 <h1>5U - Extension III<a class="headerlink" href="#u-extension-iii" title="Link to this heading">#</a></h1>
 <section id="recurrence-relation-gf">
 <h2>Recurrence relation &amp; GF<a class="headerlink" href="#recurrence-relation-gf" title="Link to this heading">#</a></h2>
+<blockquote>
+<div><p>lecture - <a class="reference external" href="https://www.youtube.com/live/_G-xKxi5KdA">UNSW Generating Functions</a></p>
+</div></blockquote>
+<ul class="simple">
+<li><p>Fibonacci numbers</p>
+<ul>
+<li><p><span class="math notranslate nohighlight">\(f(x)=\sum_{n=0}^\infty F_nx^n\)</span></p>
+<ul>
+<li><p>Note that <span class="math notranslate nohighlight">\(f(x)-xf(x)-x^2f(x)=x\)</span></p></li>
+</ul>
+</li>
+<li><p><span class="math notranslate nohighlight">\(f(x)=\frac x{1-x-x^2}\)</span></p>
+<ul>
+<li><p>Using <span class="math notranslate nohighlight">\(\frac1{1-x}=1+x+x^2+...\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(F_n=\frac1{\sqrt5}(\frac{1+\sqrt5}2)^n-\frac1{\sqrt5}(\frac{1-\sqrt5}2)^n\)</span></p></li>
+<li><p>Left term is dominant(largest eigenvalue), right term vanishes, so approximate using left</p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>Towers of Hanoi</p>
+<ul>
+<li><p>Fewest steps to move disks from 1st pole to 3rd pole(3 poles total), no larger disks on smaller disks</p></li>
+<li><p><span class="math notranslate nohighlight">\(H_n=2H_{n-1}+1,n\geq2\)</span>, <span class="math notranslate nohighlight">\(H_n\)</span> moves required for <span class="math notranslate nohighlight">\(n\)</span> disks</p></li>
+<li><p><span class="math notranslate nohighlight">\(h(x)=\sum_{n=1}^\infty H_nx^n\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(h(x)-2xh(x)=\frac x{1-x}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(H_n=2^n-1\)</span></p></li>
+</ul>
+</li>
+<li><p>Generating function: <span class="math notranslate nohighlight">\(\sum_{n=0}^\infty a_nx^n=a_0+a_1x+a_2x^2+...\)</span></p></li>
+<li><p>Catalan numbers</p>
+<ul>
+<li><p>Definitions</p>
+<ul>
+<li><p>Binary trees with <span class="math notranslate nohighlight">\(n\)</span> vertices</p></li>
+<li><p>Valid sequences of <span class="math notranslate nohighlight">\(n\)</span> left and <span class="math notranslate nohighlight">\(n\)</span> right parentheses</p></li>
+<li><p>Number of Dyck paths(don’t go above left-bottom to top-right diagonal) in <span class="math notranslate nohighlight">\(n\)</span> by <span class="math notranslate nohighlight">\(n\)</span> lattice</p></li>
+<li><p>Ways to triangulate a <span class="math notranslate nohighlight">\((n+2)\)</span>-gon</p></li>
+</ul>
+</li>
+<li><p><span class="math notranslate nohighlight">\(C_0=1\)</span>, <span class="math notranslate nohighlight">\(C_{n+1}=\sum_{k=0}^nC_kC_{n-k}\)</span></p></li>
+<li><p>Falling factorial: <span class="math notranslate nohighlight">\((x)_k=x(x-1)\dots(x-k+1)\)</span></p></li>
+<li><p>Extend binomial coefficient by defining <span class="math notranslate nohighlight">\(\large\begin{pmatrix}n\\k\end{pmatrix}=\frac{(n)_k}{k!}\)</span></p></li>
+<li><p>Generalised binomial theorem: <span class="math notranslate nohighlight">\((x+y)^n=\sum_{n=0}^\infty\begin{pmatrix}n\\k\end{pmatrix}x^ky^{n-k}\)</span> for <span class="math notranslate nohighlight">\(y&gt;0\)</span> for <span class="math notranslate nohighlight">\(|\frac xy|&lt;1\)</span></p></li>
+<li><p>Let <span class="math notranslate nohighlight">\(y=\sum_{n\geq0}C_nx^n\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(y^2=\frac{y-1}x\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(C_n=\frac1{n+1}\begin{pmatrix}2n\\n\end{pmatrix}\)</span></p></li>
+</ul>
+</li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">n</span><span class="p">(</span><span class="mi">10000</span><span class="o">/</span><span class="mi">99989999</span><span class="p">,</span><span class="n">digits</span><span class="o">=</span><span class="mi">77</span><span class="p">)</span>     <span class="c1"># fibonacci numbers up to 10^4, sub x=10^-4 to gf</span>
+</pre></div>
+</div>
+</div>
+</div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">a</span><span class="p">(</span><span class="n">n</span><span class="p">):</span> <span class="k">return</span> <span class="n">BinaryRecurrenceSequence</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">period</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
 <span class="p">[</span><span class="n">a</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="n">i</span><span class="p">))</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">10</span><span class="p">)]</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[1, 3, 8, 6, 20, 24, 16, 12, 24]
 </pre></div>
 </div>
 </div>
@@ -1711,9 +1968,12 @@ flowchart LR
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output text_latex math notranslate nohighlight">
-\[\displaystyle 1.00000000000000 + 1.00000000000000 x + 2.00000000000000 x^{2} + 3.00000000000000 x^{3} + 5.00000000000000 x^{4} + 8.00000000000000 x^{5} + 13.0000000000000 x^{6} + 21.0000000000000 x^{7} + 34.0000000000000 x^{8} + 55.0000000000000 x^{9} + 89.0000000000000 x^{10} + 144.000000000000 x^{11} + 233.000000000000 x^{12} + 377.000000000000 x^{13} + 610.000000000000 x^{14} + 987.000000000000 x^{15} + 1597.00000000000 x^{16} + 2584.00000000000 x^{17} + 4181.00000000000 x^{18} + 6765.00000000000 x^{19} + 10946.0000000000 x^{20} + 17711.0000000000 x^{21} + 28657.0000000000 x^{22} + 46368.0000000000 x^{23} + 75025.0000000000 x^{24} + 121393.000000000 x^{25} + 196418.000000000 x^{26} + 317811.000000000 x^{27} + 514229.000000000 x^{28} + 832040.000000000 x^{29} + 1.34626900000000 \times 10^{6} x^{30} + O(x^{31}) \qquad   \]</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">points</span><span class="p">([(</span><span class="n">i</span><span class="p">,</span><span class="n">fibonacci</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="o">/</span><span class="n">floor</span><span class="p">(</span><span class="n">golden_ratio</span><span class="o">^</span><span class="p">(</span><span class="n">i</span><span class="p">)))</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">100</span><span class="p">)])</span>   <span class="c1"># approaches 1/sqrt(5), multiplier in formula</span>
+</pre></div>
+</div>
 </div>
 </div>
 <div class="cell docutils container">
@@ -1723,20 +1983,11 @@ flowchart LR
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<img alt="_images/4d12d1c1f08def166baf1e90ed3adacab63fb928dd2fa5c206f946bfab49bef3.png" src="_images/4d12d1c1f08def166baf1e90ed3adacab63fb928dd2fa5c206f946bfab49bef3.png" />
-</div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">([</span><span class="n">floor</span><span class="p">(</span><span class="n">golden_ratio</span><span class="o">^</span><span class="p">(</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="mf">1.17083</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">)])</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">fibonacci_sequence</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">101</span><span class="p">)))</span>     <span class="c1"># comparison below(5 digits match)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[0, 1, 1, 3, 4, 8, 12, 21, 33, 55, 88, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946, 17711, 28657, 46368, 75025, 121393, 196419, 317813, 514233, 832046, 1346280, 2178326, 3524606, 5702933, 9227540, 14930474, 24158015, 39088489, 63246504, 102334994, 165581499, 267916494, 433497993, 701414488, 1134912482, 1836326970, 2971239452, 4807566422, 7778805874, 12586372297, 20365178171, 32951550469, 53316728640, 86268279109, 139585007750, 225853286860, 365438294611, 591291581471, 956729876083, 1548021457554, 2504751333638, 4052772791192, 6557524124831, 10610296916024, 17167821040855, 27778117956879, 44945938997734, 72724056954613, 117669995952347, 190394052906960, 308064048859307, 498458101766267, 806522150625575, 1304980252391842, 2111502403017418, 3416482655409261, 5527985058426679, 8944467713835940, 14472452772262620, 23416920486098560, 37889373258361180, 61306293744459741, 99195667002820921, 160501960747280663, 259697627750101585, 420199588497382248, 679897216247483833, 1100096804744866081, 1779994020992349914, 2880090825737215995, 4660084846729565910, 7540175672466781906, 12200260519196347816, 19740436191663129722, 31940696710859477539, 51681132902522607262, 83621829613382084802, 135302962515904692064, 218924792129286776867, 354227754645191468932]
-[1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946, 17711, 28657, 46368, 75025, 121393, 196418, 317811, 514229, 832040, 1346269, 2178309, 3524578, 5702887, 9227465, 14930352, 24157817, 39088169, 63245986, 102334155, 165580141, 267914296, 433494437, 701408733, 1134903170, 1836311903, 2971215073, 4807526976, 7778742049, 12586269025, 20365011074, 32951280099, 53316291173, 86267571272, 139583862445, 225851433717, 365435296162, 591286729879, 956722026041, 1548008755920, 2504730781961, 4052739537881, 6557470319842, 10610209857723, 17167680177565, 27777890035288, 44945570212853, 72723460248141, 117669030460994, 190392490709135, 308061521170129, 498454011879264, 806515533049393, 1304969544928657, 2111485077978050, 3416454622906707, 5527939700884757, 8944394323791464, 14472334024676221, 23416728348467685, 37889062373143906, 61305790721611591, 99194853094755497, 160500643816367088, 259695496911122585, 420196140727489673, 679891637638612258, 1100087778366101931, 1779979416004714189, 2880067194370816120, 4660046610375530309, 7540113804746346429, 12200160415121876738, 19740274219868223167, 31940434634990099905, 51680708854858323072, 83621143489848422977, 135301852344706746049, 218922995834555169026, 354224848179261915075]
 </pre></div>
 </div>
 </div>
@@ -1794,10 +2045,6 @@ flowchart LR
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output text_latex math notranslate nohighlight">
-\[\displaystyle \left[0, 1, 1, 2, 5, 14, 42, 132, 429, 1430, 4862\right] \qquad   \]</div>
-</div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -1805,12 +2052,6 @@ flowchart LR
 <span class="n">s</span><span class="p">(</span><span class="n">expand</span><span class="p">(</span><span class="n">taylor</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">x</span><span class="p">),</span><span class="n">x</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">6</span><span class="p">)</span><span class="o">^</span><span class="mi">2</span><span class="p">))</span>     <span class="c1"># ignore terms above x^6</span>
 </pre></div>
 </div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_latex math notranslate nohighlight">
-\[\displaystyle \frac{1}{720} \, x^{6} + \frac{1}{120} \, x^{5} + \frac{1}{24} \, x^{4} + \frac{1}{6} \, x^{3} + \frac{1}{2} \, x^{2} + x + 1 \qquad   \]</div>
-<div class="output text_latex math notranslate nohighlight">
-\[\displaystyle x^{12} + 2 \, x^{11} + 3 \, x^{10} + 4 \, x^{9} + 5 \, x^{8} + 6 \, x^{7} + 7 \, x^{6} + 6 \, x^{5} + 5 \, x^{4} + 4 \, x^{3} + 3 \, x^{2} + 2 \, x + 1 \qquad   \]</div>
 </div>
 </div>
 <div class="cell docutils container">
@@ -5762,26 +6003,6 @@ If the ratio is 1(no change between terms), then no conclusion can be made.</p>
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Multivariate Polynomial Ring in x, y over Rational Field
-</pre></div>
-</div>
-<div class="output text_latex math notranslate nohighlight">
-\[\displaystyle \frac{1}{14} x^{2} + \frac{1}{2} x y + 7 y^{2} + x - 1 \qquad   \]</div>
-<div class="output text_latex math notranslate nohighlight">
-\[\displaystyle 2 x^{2} - 4 x y - \frac{1}{5} \qquad   \]</div>
-<div class="output text_latex math notranslate nohighlight">
-\[\displaystyle 232 y^{4} + 56 y^{3} - \frac{4261}{70} y^{2} - \frac{296}{35} y + \frac{17361}{4900} \qquad   232 y^{4} + 56 y^{3} - \frac{4261}{70} y^{2} - \frac{296}{35} y + \frac{17361}{4900} \qquad   \]</div>
-<div class="output text_latex math notranslate nohighlight">
-\[\begin{split}\displaystyle \left(\begin{array}{rrrr}
-2 &amp; -4 y &amp; -\frac{1}{5} &amp; 0 \\
-0 &amp; 2 &amp; -4 y &amp; -\frac{1}{5} \\
-\frac{1}{14} &amp; \frac{1}{2} y + 1 &amp; 7 y^{2} - 1 &amp; 0 \\
-0 &amp; \frac{1}{14} &amp; \frac{1}{2} y + 1 &amp; 7 y^{2} - 1
-\end{array}\right) \qquad   \end{split}\]</div>
-<div class="output text_latex math notranslate nohighlight">
-\[\displaystyle 232 y^{4} + 56 y^{3} - \frac{4261}{70} y^{2} - \frac{296}{35} y + \frac{17361}{4900} \qquad   \]</div>
-</div>
 </div>
 <p>Unified under Groebner basis:</p>
 <ul class="simple">
@@ -8242,11 +8463,6 @@ $<span class="math notranslate nohighlight">\(mov([\alpha,\beta])=(mov(\beta)\cu
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(2,7,9,6,8,5)(3,4)
-</pre></div>
-</div>
-</div>
 </div>
 <p>Shortest 2-cycle: <span class="math notranslate nohighlight">\((TR^{-1})^{17}=\begin{pmatrix}1\enspace3\end{pmatrix}\)</span></p>
 <p>Strategy</p>
@@ -8404,26 +8620,6 @@ $<span class="math notranslate nohighlight">\(mov([\alpha,\beta])=(mov(\beta)\cu
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">CubeGroup</span><span class="p">()</span><span class="o">.</span><span class="n">display2d</span><span class="p">(</span><span class="s1">''</span><span class="p">)</span>
 <span class="n">CubeGroup</span><span class="p">()</span><span class="o">.</span><span class="n">center</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>             ┌──────────────┐
-             │  1    2    3 │
-             │  4   top   5 │
-             │  6    7    8 │
-┌────────────┼──────────────┼─────────────┬────────────┐
-│  9  10  11 │ 17   18   19 │ 25   26  27 │ 33  34  35 │
-│ 12 left 13 │ 20  front 21 │ 28 right 29 │ 36 rear 37 │
-│ 14  15  16 │ 22   23   24 │ 30   31  32 │ 38  39  40 │
-└────────────┼──────────────┼─────────────┴────────────┘
-             │ 41   42   43 │
-             │ 44 bottom 45 │
-             │ 46   47   48 │
-             └──────────────┘
-</pre></div>
-</div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Subgroup generated by [(2,34)(4,10)(5,26)(7,18)(12,37)(13,20)(15,44)(21,28)(23,42)(29,36)(31,45)(39,47)] of (The Rubik's cube group with generators R,L,F,B,U,D in SymmetricGroup(48).)
 </pre></div>
 </div>
 </div>
@@ -8610,17 +8806,6 @@ $<span class="math notranslate nohighlight">\(
 <span class="n">s</span><span class="p">(</span><span class="n">M</span><span class="o">.</span><span class="n">solve_right</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
 </pre></div>
 </div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_latex math notranslate nohighlight">
-\[\begin{split}\displaystyle \left(\begin{array}{rrr}
-1 &amp; 0 &amp; 2 \\
-3 &amp; 2 &amp; 5
-\end{array}\right) \qquad   \end{split}\]</div>
-<div class="output text_latex math notranslate nohighlight">
-\[\displaystyle \left(3,\,0\right) \qquad   \]</div>
-<div class="output text_latex math notranslate nohighlight">
-\[\displaystyle \left(3,\,-\frac{9}{2},\,0\right) \qquad   \]</div>
 </div>
 </div>
 <p>Lights Out Matrix</p>
@@ -8896,20 +9081,20 @@ From linear algebra we know</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="past/Course_MCM.html"
+       href="intro.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Math4Quantum</p>
+        <p class="prev-next-title">Introduction</p>
       </div>
     </a>
     <a class="right-next"
-       href="PE140.html"
+       href="Course_Lean.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Project Euler 1-140</p>
+        <p class="prev-next-title">Lean</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -8930,6 +9115,7 @@ From linear algebra we know</p>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Math Unifying</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lectures-number-theory-cryptography">lectures - Number Theory &amp; Cryptography</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lectures-integration">lectures - Integration</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lectures-analysis-topology">lectures - Analysis &amp; Topology</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lectures-graph-theory">lectures - Graph Theory</a></li>

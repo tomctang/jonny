@@ -65,7 +65,7 @@
     <script src="_static/mermaid-init.js?v=512eb59e"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Lean" href="Course_Lean.html" />
+    <link rel="next" title="Math Unifying" href="Course_Math_Unifying.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -181,10 +181,6 @@
         </ul>
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Math &amp; FP/Language</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="Course_Lean.html">Lean</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Cryptohack.html">Cryptohack</a></li>
-
-<li class="toctree-l1"><a class="reference internal" href="past/Course_MCM.html">Math4Quantum</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Course_Math_Unifying.html">Math Unifying</a></li>
 
 
@@ -192,6 +188,9 @@
 
 
 
+<li class="toctree-l1"><a class="reference internal" href="Course_Lean.html">Lean</a></li>
+<li class="toctree-l1"><a class="reference internal" href="past/Course_MCM.html">Math4Quantum</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Cryptohack.html">Cryptohack</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PE140.html">Project Euler 1-140</a></li>
 
 <li class="toctree-l1"><a class="reference internal" href="PE1000.html">Project Euler 141-</a></li>
@@ -447,7 +446,11 @@ document.write(`
 <p>I have completed NSW 3U &amp; 4U Math, <a class="reference external" href="https://www.edx.org/learn/math/imperial-college-london-a-level-mathematics-for-year-12-course-1-algebraic-methods-graphs-and-applied-mathematics-methods">A-level math (4 units)</a>, and <a class="reference external" href="https://www.edx.org/learn/math/imperial-college-london-a-level-further-mathematics-for-year-12-course-2-3-x-3-matrices-mathematical-induction-calculus-methods-and-applications-maclaurin-series-complex-numbers-and-polar-coordinates">A-level further math (3.5 units)</a></p>
 <p>I further explored undergraduate Math in both computation and proofs. My workbooks &amp; codebase:</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="Course_Lean.html"><span class="std std-doc">Lean</span></a>: FP (Functional Programming) language, 9 Lean games for math proofs, First-order logic (FOL), revolutionary tool for both math and all science subjects</p></li>
+<li><p><a class="reference internal" href="Course_Lean.html"><span class="std std-doc">Lean</span></a>: FP (Functional Programming) language, 9 Lean games for math proofs, First-order logic (FOL), revolutionary tool for both math and all science subjects</p>
+<ul>
+<li><p><a class="reference external" href="https://github.com/oOo0oOo/LeanSage">SageMath integration for Lean4</a></p></li>
+</ul>
+</li>
 <li><p><a class="reference internal" href="Cryptohack.html"><span class="std std-doc">CryptoHack</span></a>: See <a class="reference external" href="https://cryptohack.org/user/jonnytang/">my profile</a> in the best platform of Cryptography</p></li>
 <li><p><a class="reference internal" href="past/Course_MCM.html"><span class="std std-doc">Math4Quantum</span></a>: a Mathematical Physics course from <a class="reference external" href="https://www.edx.org/learn/math/georgetown-university-mathematical-and-computational-methods">Georgetown Uni</a></p></li>
 <li><p><a class="reference internal" href="Course_Math_Unifying.html"><span class="std std-doc">Math Unifying</span></a> covers:</p>
@@ -717,7 +720,7 @@ document.write(`
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="o">*</span><span class="n">Convert</span> <span class="n">nb</span> <span class="n">file</span> <span class="n">into</span> <span class="n">vsnb</span> <span class="n">using</span> <span class="n">the</span> <span class="n">wl</span> <span class="n">coding</span><span class="o">*</span><span class="p">)</span>
-<span class="n">Get</span><span class="p">[</span><span class="s2">"_static/Mathematica2VSCode.wl"</span><span class="p">]</span> 
+<span class="n">Get</span><span class="p">[</span><span class="s2">"_static/Mathematica2VSCode.wl"</span><span class="p">]</span>
 <span class="n">Needs</span><span class="p">[</span><span class="s2">"Mathematica2VSCode`"</span><span class="p">]</span>
 <span class="n">Mathematica2VSCode</span><span class="p">[</span><span class="s2">"a/1_MOESM1.nb"</span><span class="p">]</span>  <span class="p">(</span><span class="o">*</span><span class="n">path</span> <span class="ow">and</span> <span class="n">specific</span> <span class="n">MMA</span> <span class="n">notebook</span><span class="o">*</span><span class="p">)</span>
 </pre></div>
@@ -1103,7 +1106,7 @@ document.write(`
 <span class="n">d</span> <span class="o">=</span> <span class="n">MM0</span><span class="p">(</span><span class="s1">'d'</span><span class="p">,</span> <span class="mh">0x800</span><span class="p">)</span>   <span class="c1"># tag range: 0x0 to 0xFFF</span>
 
 <span class="c1"># p-type (triality automorphisms)</span>
-<span class="n">p</span> <span class="o">=</span> <span class="n">MM0</span><span class="p">(</span><span class="s1">'p'</span><span class="p">,</span> <span class="mi">12345</span><span class="p">)</span> 
+<span class="n">p</span> <span class="o">=</span> <span class="n">MM0</span><span class="p">(</span><span class="s1">'p'</span><span class="p">,</span> <span class="mi">12345</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1119,7 +1122,7 @@ document.write(`
 <span class="c1"># Inverse</span>
 <span class="n">g_inv</span> <span class="o">=</span> <span class="n">g</span><span class="o">**</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
 
-<span class="c1"># Powers </span>
+<span class="c1"># Powers</span>
 <span class="n">g_squared</span> <span class="o">=</span> <span class="n">g</span><span class="o">**</span><span class="mi">2</span>
 <span class="n">g_cubed</span> <span class="o">=</span> <span class="n">g</span><span class="o">**</span><span class="mi">3</span>
 <span class="n">g_inv</span> <span class="o">=</span> <span class="n">g</span><span class="o">**</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
@@ -1145,7 +1148,7 @@ document.write(`
 <span class="n">v_transformed</span> <span class="o">=</span> <span class="n">v</span> <span class="o">*</span> <span class="n">g</span>
 
 <span class="c1"># Vector Operations</span>
-<span class="n">v_scaled</span> <span class="o">=</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">v</span>   <span class="c1"># Scalar multiplication </span>
+<span class="n">v_scaled</span> <span class="o">=</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">v</span>   <span class="c1"># Scalar multiplication</span>
 </pre></div>
 </div>
 </div>
@@ -1550,7 +1553,7 @@ document.write(`
 
 <span class="s2">The Monster Group:</span>
 <span class="s2">- Order: ~8.08 × 10^53</span>
-<span class="s2">- Largest sporadic simple group  </span>
+<span class="s2">- Largest sporadic simple group</span>
 <span class="s2">- Related to moonshine, string theory, and the Leech lattice</span>
 <span class="s2">- Contains many important subgroups (Baby Monster, Co1, M24, etc.)</span>
 
@@ -1863,11 +1866,11 @@ Next steps:
     <span class="n">V</span> <span class="o">=</span> <span class="n">MMV</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>  <span class="c1"># This might create a space or specific vector</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"MMV object: </span><span class="si">{</span><span class="n">V</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Type: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">V</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-    
+
     <span class="c1"># The representation space has dimension 196884</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Representation space dimension: 196884"</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"This is 1 + 196883 (trivial + minimal rep)"</span><span class="p">)</span>
-    
+
 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Note: Vector operations may require different syntax"</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -2202,11 +2205,11 @@ as the API may vary between versions.
                   
 <div class="prev-next-area">
     <a class="right-next"
-       href="Course_Lean.html"
+       href="Course_Math_Unifying.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Lean</p>
+        <p class="prev-next-title">Math Unifying</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
