@@ -65,8 +65,8 @@
     <script src="_static/mermaid-init.js?v=512eb59e"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Lean" href="Course_Lean.html" />
-    <link rel="prev" title="Introduction" href="intro.html" />
+    <link rel="next" title="Project Euler 1-140" href="PE140.html" />
+    <link rel="prev" title="Math4Quantum" href="past/Course_MCM.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -180,6 +180,9 @@
         </ul>
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Math &amp; FP/Language</span></p>
 <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="Course_Lean.html">Lean</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Cryptohack.html">Crypto</a></li>
+<li class="toctree-l1"><a class="reference internal" href="past/Course_MCM.html">Math4Quantum</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Math Unifying</a></li>
 
 
@@ -188,9 +191,6 @@
 
 
 
-<li class="toctree-l1"><a class="reference internal" href="Course_Lean.html">Lean</a></li>
-<li class="toctree-l1"><a class="reference internal" href="past/Course_MCM.html">Math4Quantum</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Cryptohack.html">Cryptohack</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PE140.html">Project Euler 1-140</a></li>
 
 <li class="toctree-l1"><a class="reference internal" href="PE1000.html">Project Euler 141-</a></li>
@@ -375,6 +375,7 @@ document.write(`
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Math Unifying</a></li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#lectures">Lectures</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lec-functional-equations">lec - Functional Equations</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lec-nt-cryptography">lec - NT &amp; Cryptography</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lec-generating-function">lec - Generating Function</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lec-integration">lec - Integration</a></li>
@@ -580,6 +581,67 @@ document.write(`
 </section>
 <section id="lectures">
 <h1>Lectures<a class="headerlink" href="#lectures" title="Link to this heading">#</a></h1>
+<section id="lec-functional-equations">
+<h2>lec - Functional Equations<a class="headerlink" href="#lec-functional-equations" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>FE(Functional Equations)</p>
+<ul>
+<li><p>Equation where we solve for a function.</p></li>
+</ul>
+</li>
+<li><p>Injectivity &amp; Surjectivity</p>
+<ul>
+<li><p>Injectivity: <span class="math notranslate nohighlight">\(f(a)=f(b)\implies a=b\)</span></p></li>
+<li><p>Surjectivity: <span class="math notranslate nohighlight">\(\forall b,\exists a,f(a)=b\)</span></p></li>
+</ul>
+</li>
+<li><p>Substitution</p>
+<ul>
+<li><p>We can substitute numbers into the equation.</p></li>
+<li><p>Substitution is what we use to apply injectivity &amp; surjectivity.</p></li>
+<li><p>Try consider substitutions that make the FE look nicer</p></li>
+<li><p>Common subs</p>
+<ul>
+<li><p><span class="math notranslate nohighlight">\(x=0,\pm1\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(x=y,\frac1y,-y\)</span></p></li>
+<li><p>Sub such that <span class="math notranslate nohighlight">\(1\)</span> bracket vanishes, e.g. <span class="math notranslate nohighlight">\(x=-1\)</span> for <span class="math notranslate nohighlight">\(f(x+1)\)</span></p></li>
+<li><p>Sub such that <span class="math notranslate nohighlight">\(2\)</span> brackets are equal, e.g. <span class="math notranslate nohighlight">\(y=2x\)</span> for <span class="math notranslate nohighlight">\(f(3x),f(x+y)\)</span></p></li>
+<li><p>Small values(e.g. <span class="math notranslate nohighlight">\(2,3,4\)</span>) for domains such as integers</p></li>
+<li><p>If <span class="math notranslate nohighlight">\(f\)</span> is linear, try <span class="math notranslate nohighlight">\(f(x)=ax+b\)</span></p></li>
+<li><p>Consider comparing similar subs of <span class="math notranslate nohighlight">\(x\)</span></p></li>
+<li><p>Create a transformation of the function (e.g. <span class="math notranslate nohighlight">\(g(x)=(x-1)f(x)\)</span>)</p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>Additive: <span class="math notranslate nohighlight">\(f(x+y)=f(x)+f(y)\)</span></p>
+<ul>
+<li><p>Cauchy’s functional equation: Find all functions <span class="math notranslate nohighlight">\(f\)</span> such that <span class="math notranslate nohighlight">\(f\)</span> is additive for positive integers <span class="math notranslate nohighlight">\(x,y\)</span></p>
+<ul>
+<li><p>By assuming a base case <span class="math notranslate nohighlight">\(f(1)=k\)</span> and inducting, we find <span class="math notranslate nohighlight">\(f(x)=kx\)</span></p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>Symmetry</p>
+<ul>
+<li><p>We can swap <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> to create a new functional equation.</p></li>
+<li><p>If the equation is symmetric, swapping creates the same equation.</p></li>
+<li><p>If the equation is ‘almost symmetric’, swapping can allow us to equate one side and find a simpler equation to solve.</p></li>
+</ul>
+</li>
+<li><p>Small tricks</p>
+<ul>
+<li><p>Involution: <span class="math notranslate nohighlight">\(f\)</span> is involution if <span class="math notranslate nohighlight">\(\forall x,(f\circ f)x=f(f(x))=x\)</span> or <span class="math notranslate nohighlight">\(f\)</span> is its own inverse function.</p>
+<ul>
+<li><p>When we spot involutions(e.g. <span class="math notranslate nohighlight">\(f(x)=\frac{ax+b}{cx+d}\)</span>), we can sub <span class="math notranslate nohighlight">\(x\mapsto f(x)\)</span> to help us solve the equation.</p></li>
+</ul>
+</li>
+<li><p>Associativity(composition): <span class="math notranslate nohighlight">\((f\circ g)\circ h=f\circ (g\circ h)\)</span></p></li>
+</ul>
+</li>
+</ul>
+</section>
 <section id="lec-nt-cryptography">
 <h2>lec - NT &amp; Cryptography<a class="headerlink" href="#lec-nt-cryptography" title="Link to this heading">#</a></h2>
 <p>Source: <a class="reference external" href="https://www.youtube.com/watch?v=Kmek0ZAz7jc">NT &amp; Cryptography</a></p>
@@ -1908,6 +1970,7 @@ flowchart LR
 <div><p>lecture - <a class="reference external" href="https://www.youtube.com/live/_G-xKxi5KdA">UNSW Generating Functions</a></p>
 </div></blockquote>
 <ul class="simple">
+<li><p>Generating function: <span class="math notranslate nohighlight">\(\sum_{n=0}^\infty a_nx^n=a_0+a_1x+a_2x^2+...\)</span></p></li>
 <li><p>Fibonacci numbers</p>
 <ul>
 <li><p><span class="math notranslate nohighlight">\(f(x)=\sum_{n=0}^\infty F_nx^n\)</span></p>
@@ -1933,7 +1996,6 @@ flowchart LR
 <li><p><span class="math notranslate nohighlight">\(H_n=2^n-1\)</span></p></li>
 </ul>
 </li>
-<li><p>Generating function: <span class="math notranslate nohighlight">\(\sum_{n=0}^\infty a_nx^n=a_0+a_1x+a_2x^2+...\)</span></p></li>
 <li><p>Catalan numbers</p>
 <ul>
 <li><p>Definitions</p>
@@ -1954,9 +2016,296 @@ flowchart LR
 </ul>
 </li>
 </ul>
+<ul class="simple">
+<li><p>Partitions</p>
+<ul>
+<li><p><span class="math notranslate nohighlight">\(p(n)\)</span> is the count of all sets of <span class="math notranslate nohighlight">\(a_i\)</span> such that <span class="math notranslate nohighlight">\(\sum_{i=1}^n ia_i=n\)</span></p></li>
+<li><p>Generating function: <span class="math notranslate nohighlight">\(f(x)=\prod_{k=1}^\infty\frac1{1-x^k}\)</span></p>
+<ul>
+<li><p>Note that the fraction in the product is the infinite geometric series.</p></li>
+<li><p>Each term in the series for the product corresponds to using that part <span class="math notranslate nohighlight">\(k\)</span> exactly <span class="math notranslate nohighlight">\(m\)</span> times.</p></li>
+</ul>
+</li>
+<li><p>Alcuin’s sequence</p>
+<ul>
+<li><p>Number of ways to divide <span class="math notranslate nohighlight">\(3x\)</span> glass flasks with <span class="math notranslate nohighlight">\(x\)</span> full, <span class="math notranslate nohighlight">\(x\)</span> half-full, <span class="math notranslate nohighlight">\(x\)</span> empty, so that <span class="math notranslate nohighlight">\(3\)</span> people all get even amounts of flasks and liquid.</p></li>
+<li><p>Equivalently, ways different integer sided triangles(including degenerate) with perimeter <span class="math notranslate nohighlight">\(x\)</span> can be constructed.</p></li>
+<li><p>Generating function: <span class="math notranslate nohighlight">\(A(x)=\large\frac{x^3}{(1-x^2)(1-x^3)(1-x^4)}\)</span></p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>Extracting coefficients</p>
+<ul>
+<li><p>Substituting values</p>
+<ul>
+<li><p>Let <span class="math notranslate nohighlight">\(f(x)=a_0+a_1*x+a_2*x^2+\cdots\)</span></p></li>
+<li><p>Sub <span class="math notranslate nohighlight">\(x=1\)</span>: <span class="math notranslate nohighlight">\(f(1)=a_0+a_1+a_2+\cdots\)</span></p>
+<ul>
+<li><p>Binomial expansion: <span class="math notranslate nohighlight">\((1+x)^n=\sum_{k=0}^n\binom nkx^k\)</span></p></li>
+<li><p>Sub: <span class="math notranslate nohighlight">\(\sum_{k=0}^n\binom nk=2^n\)</span></p></li>
+</ul>
+</li>
+<li><p>Sub <span class="math notranslate nohighlight">\(x=-1\)</span>: <span class="math notranslate nohighlight">\(f(-1)=a_0-a_1+a_2-\cdots\)</span></p>
+<ul>
+<li><p>With the previous result,</p>
+<ul>
+<li><p><span class="math notranslate nohighlight">\(\frac{f(1)+f(-1)}2=a_0+a_2+a_4\cdots\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\frac{f(1)-f(-1)}2=a_1+a_3+a_5\cdots\)</span></p></li>
+</ul>
+</li>
+<li><p>Using <span class="math notranslate nohighlight">\(f(x)=(1+x)^n\)</span> and <span class="math notranslate nohighlight">\(n\geq1\)</span>, <span class="math notranslate nohighlight">\(f(-1)=0\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\large\binom n0+\binom n2+\binom n4+\cdots=2^{n-1}\)</span>, meaning exactly half of all subsets have even size.</p></li>
+</ul>
+</li>
+<li><p><span class="math notranslate nohighlight">\(1,-1\)</span> are square roots of unity. This trick works because <span class="math notranslate nohighlight">\(\frac{1^k+(-1)^k}2=\begin{cases}1\quad2|k\\0\quad\text{otherwise}\end{cases}\)</span></p></li>
+<li><p>Olympiad Problem: How many subsets of <span class="math notranslate nohighlight">\(\{1,2,\dots,2000\}\)</span> have a sum divisible by 5?</p>
+<ul>
+<li><p>Generating function: <span class="math notranslate nohighlight">\(f(x)=(1+x)(1+x^2)(1+x^3)\cdots(1+x^{2000})\)</span></p>
+<ul>
+<li><p>After expansion the coeffient of <span class="math notranslate nohighlight">\(x^s\)</span> is just the number of subsets with sum <span class="math notranslate nohighlight">\(s\)</span>.</p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>Differentiation</p>
+<ul>
+<li><p><span class="math notranslate nohighlight">\(xf'(x)=\sum_nna_nx^n\)</span></p>
+<ul>
+<li><p>Example: Find <span class="math notranslate nohighlight">\(\sum_{k=0}^nk\binom nk\)</span></p></li>
+<li><p>Differentiate <span class="math notranslate nohighlight">\((1+x)^n=\sum_k\binom nkx^k\)</span> to get <span class="math notranslate nohighlight">\(n(1+x)^{n-1}=\sum_kk\binom nkx^{k-1}\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\sum_{k=0}^nk\binom nk=n2^{n-1}\)</span></p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>Partial sums</p>
+<ul>
+<li><p><span class="math notranslate nohighlight">\(f(x)=a_0+a_1x+a_2x^2+\cdots\)</span> and multiply by <span class="math notranslate nohighlight">\(\frac1{1-x}=1+x+x^2+\cdots\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\frac{f(x)}{1-x}=(a_0+a_1x+a_2x^2+\cdots)(1+x+x^2+\cdots)\)</span></p></li>
+<li><p>Coefficients of <span class="math notranslate nohighlight">\(x^k\)</span> are partial sums <span class="math notranslate nohighlight">\(a_0+a_1+\cdots+a_k\)</span></p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>Sicherman dice</p>
+<ul>
+<li><p>Normal 2-dice rolls have 2 dice with numbers <span class="math notranslate nohighlight">\(1,2,3,4,5,6\)</span></p></li>
+<li><p>Sicherman dice have 2 dice with numbers <span class="math notranslate nohighlight">\(1,2,2,3,3,4\)</span> on one and <span class="math notranslate nohighlight">\(1,3,4,5,6,8\)</span> on the other.</p>
+<ul>
+<li><p>It is the only crazy(non-normal) dice with positive integers only.</p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">n</span><span class="p">(</span><span class="mi">10000</span><span class="o">/</span><span class="mi">99989999</span><span class="p">,</span><span class="n">digits</span><span class="o">=</span><span class="mi">77</span><span class="p">)</span>     <span class="c1"># fibonacci numbers up to 10^4, sub x=10^-4 to gf</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Olympiad problem</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+<span class="n">M</span><span class="o">=</span><span class="mi">5</span>     <span class="c1"># powers taken mod 5</span>
+<span class="n">exponents</span><span class="o">=</span><span class="p">[</span><span class="n">i</span><span class="o">%</span><span class="k">M</span> for i in range(1,2001)]
+<span class="n">R</span><span class="o">.&lt;</span><span class="n">x</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">PolynomialRing</span><span class="p">(</span><span class="n">ZZ</span><span class="p">)</span>
+<span class="n">Q</span><span class="o">.&lt;</span><span class="n">y</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">R</span><span class="o">.</span><span class="n">quotient</span><span class="p">(</span><span class="n">x</span><span class="o">^</span><span class="n">M</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">counts</span><span class="o">=</span><span class="n">Counter</span><span class="p">(</span><span class="n">exponents</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">Q</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">exp</span><span class="p">,</span> <span class="n">count</span> <span class="ow">in</span> <span class="n">counts</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">term</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">y</span><span class="o">^</span><span class="p">(</span><span class="n">exp</span> <span class="o">%</span> <span class="n">M</span><span class="p">))</span><span class="o">^</span><span class="n">count</span>
+    <span class="n">result</span> <span class="o">*=</span> <span class="n">term</span>
+<span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">lift</span><span class="p">())</span><span class="o">.</span><span class="n">constant_coefficient</span><span class="p">()</span>      <span class="c1"># (2^2000+4*2^200)/5</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>22962613905485090484656664023553639680446354041773904009552854736515325227847406277133189726330125398368919292779749255468942379217261106628518627123333063707825997829062456000137755829648008974285785398012697248956323092729277672789463405208093270794180999311632479761788925921124662329907232844394066536268833781796891701120475896961582811780186955300085800543341325166104401626447256258352253576663441319799079283625404355971680808431970636650308177886780418384110991556717934409897816293912852988275811422719154702569434391547265221166310540389294622648560061463880851178273858239474974548427800576
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+<span class="n">M</span><span class="o">=</span><span class="mi">250</span>     <span class="c1"># powers taken mod 250</span>
+<span class="n">exponents</span><span class="o">=</span><span class="p">[</span><span class="nb">pow</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">i</span><span class="p">,</span><span class="n">M</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">250251</span><span class="p">)]</span>
+<span class="n">R</span><span class="o">.&lt;</span><span class="n">x</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">PolynomialRing</span><span class="p">(</span><span class="n">ZZ</span><span class="p">)</span>
+<span class="n">Q</span><span class="o">.&lt;</span><span class="n">y</span><span class="o">&gt;</span> <span class="o">=</span> <span class="n">R</span><span class="o">.</span><span class="n">quotient</span><span class="p">(</span><span class="n">x</span><span class="o">^</span><span class="n">M</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">counts</span><span class="o">=</span><span class="n">Counter</span><span class="p">(</span><span class="n">exponents</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">Q</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">exp</span><span class="p">,</span> <span class="n">count</span> <span class="ow">in</span> <span class="n">counts</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">count</span><span class="p">)</span>
+    <span class="n">term</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">y</span><span class="o">^</span><span class="p">(</span><span class="n">exp</span> <span class="o">%</span> <span class="n">M</span><span class="p">))</span><span class="o">^</span><span class="n">count</span>
+    <span class="n">result</span> <span class="o">*=</span> <span class="n">term</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">(</span><span class="n">log</span><span class="p">((</span><span class="n">result</span><span class="o">.</span><span class="n">lift</span><span class="p">())</span><span class="o">.</span><span class="n">constant_coefficient</span><span class="p">())))</span>
+<span class="p">((</span><span class="n">result</span><span class="o">.</span><span class="n">lift</span><span class="p">())</span><span class="o">.</span><span class="n">constant_coefficient</span><span class="p">())</span><span class="o">%</span><span class="p">(</span><span class="mi">10</span><span class="o">^</span><span class="mi">16</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1001
+1001
+1001
+3003
+25025
+3003
+1001
+3004
+1001
+25025
+1001
+1001
+3002
+3002
+1002
+1001
+1001
+1001
+1001
+1001
+3002
+1002
+3004
+1001
+1001
+3004
+1001
+3002
+3002
+1002
+1002
+1001
+1001
+1001
+1002
+3003
+3002
+1002
+3004
+1001
+1001
+1001
+3003
+1001
+1002
+1001
+1001
+1001
+1001
+3004
+3003
+1001
+3003
+1001
+1001
+1001
+3003
+1002
+1002
+1001
+1001
+1002
+1001
+3004
+3003
+1002
+3003
+1001
+1001
+1002
+3003
+1001
+1001
+1001
+1001
+1001
+1001
+3003
+1001
+1001
+1001
+1001
+1001
+1001
+1001
+1002
+1001
+1001
+1001
+1002
+1001
+1001
+1001
+1001
+3003
+1001
+1001
+1001
+1001
+1002
+1001
+1001
+1001
+1001
+1001
+1001
+3003
+1001
+1002
+1001
+1001
+1001
+1001
+1001
+1001
+1001
+1001
+1001
+1001
+1001
+1001
+1001
+1001
+1001
+1001
+1001
+1001
+1001
+1001
+1001
+1001
+1001
+1001
+1001
+1001
+1001
+1000
+1000
+1000
+1000
+1000
+1000
+1000
+1000
+1000
+1000
+1000
+1000
+1000
+1000
+1000
+1000
+173454.560474208
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1425480602091520
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">n</span><span class="p">(</span><span class="mi">10000</span><span class="o">/</span><span class="mi">99989999</span><span class="p">,</span><span class="n">digits</span><span class="o">=</span><span class="mi">78</span><span class="p">)</span>     <span class="c1"># fibonacci numbers up to 10^4, sub x=10^-4 to gf, ignore very last digit</span>
 </pre></div>
 </div>
 </div>
@@ -9093,20 +9442,20 @@ From linear algebra we know</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="intro.html"
+       href="past/Course_MCM.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Introduction</p>
+        <p class="prev-next-title">Math4Quantum</p>
       </div>
     </a>
     <a class="right-next"
-       href="Course_Lean.html"
+       href="PE140.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Lean</p>
+        <p class="prev-next-title">Project Euler 1-140</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -9128,6 +9477,7 @@ From linear algebra we know</p>
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Math Unifying</a></li>
 <li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#lectures">Lectures</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lec-functional-equations">lec - Functional Equations</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lec-nt-cryptography">lec - NT &amp; Cryptography</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lec-generating-function">lec - Generating Function</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lec-integration">lec - Integration</a></li>

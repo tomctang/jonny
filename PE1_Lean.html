@@ -1,0 +1,1095 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Wk1: PIE, Floor-Division Boundaries, Extensional Equality &#8212; Jonny Workbook</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=550f00eb" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'PE1_Lean';</script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script src="_static/mermaid-init.js?v=512eb59e"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Jonny Workbook</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Introduction
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Math &amp; FP/Language</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="Course_Lean.html">Lean</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Cryptohack.html">Crypto</a></li>
+<li class="toctree-l1"><a class="reference internal" href="past/Course_MCM.html">Math4Quantum</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Course_Math_Unifying.html">Math Unifying</a></li>
+
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="PE140.html">Project Euler 1-140</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="PE1000.html">Project Euler 141-</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PE_tags.html">Project Euler Tags+Math</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">CS &amp; Physics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="past/Course_MIT6001Python.html">MIT_CS6001-Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="past/Course_MIT6002thinking.html">MIT_CS6002-CS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="past/Course_MCM_QM.html">Quantum Mechanics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Course_MCM_QFT.html">QFT</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Past Notebooks</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="past/Alevel_math.html">A-level-math</a></li>
+<li class="toctree-l1"><a class="reference internal" href="past/Alevel_math_further.html">A-level-further</a></li>
+<li class="toctree-l1"><a class="reference internal" href="past/nb_past_courses.html">Past courses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="past/nb_Geo.html">Geography and Maps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="past/nb_lottery_simulator.html">Lottery Math</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/tomctang/jonny" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/PE1_Lean.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Wk1: PIE, Floor-Division Boundaries, Extensional Equality</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stage-pipeline-formalization">3-Stage Pipeline &amp; Formalization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#opening-project-euler-1-three-discrete-reefs">1. Opening: Project Euler 1 &amp; Three Discrete Reefs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stage-1-brute-force-data-mining">2. Stage 1: Brute-Force &amp; Data Mining</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zero-optimization-specification-and-the-n-10-15-wall">2.1 Zero-Optimization Specification and the <span class="math notranslate nohighlight">\(N = 10^{15}\)</span> Wall</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualizing-the-modulo-15-staircase-two-empirical-signals">2.2 Visualizing the Modulo-15 Staircase &amp; Two Empirical Signals</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stage-2-pattern-recognition-trial-and-error-log-conjecture">3. Stage 2: Pattern Recognition, Trial-and-Error Log &amp; Conjecture</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lab-trial-and-error-log-hunting-counterexamples-before-proving-theorems">3.1 Lab Trial-and-Error Log: Hunting Counterexamples Before Proving Theorems</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#separating-algorithm-from-theorem-modular-three-lemma-blueprint">3.2 Separating Algorithm from Theorem: Modular Three-Lemma Blueprint</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#two-proof-routes-compared-stepwise-induction-vs-modulo-15-residue-splitting">3.3 Two Proof Routes Compared: Stepwise Induction vs. Modulo-15 Residue Splitting</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#practice-1-non-coprime-two-channel-inclusionexclusion">3.4 Practice 1: Non-Coprime Two-Channel Inclusion–Exclusion</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stage-3-formalization-in-lean-4">4. Stage 3: Formalization in Lean 4</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tactic-division-of-labor-how-ring-and-omega-team-up">4.1 Tactic Division of Labor: How <code class="docutils literal notranslate"><span class="pre">ring</span></code> and <code class="docutils literal notranslate"><span class="pre">omega</span></code> Team Up</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decoupled-architecture-worked-ring-omega-relay-structural-payoff">4.2 Decoupled Architecture, Worked <code class="docutils literal notranslate"><span class="pre">ring</span></code> + <code class="docutils literal notranslate"><span class="pre">omega</span></code> Relay &amp; Structural Payoff</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#practice-2-zero-sorry">4.3 Practice 2: Zero-<code class="docutils literal notranslate"><span class="pre">sorry</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#frequent-pitfalls-week-01-summary">5. Frequent Pitfalls &amp; Week 01 Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="wk1-pie-floor-division-boundaries-extensional-equality">
+<h1>Wk1: PIE, Floor-Division Boundaries, Extensional Equality<a class="headerlink" href="#wk1-pie-floor-division-boundaries-extensional-equality" title="Link to this heading">#</a></h1>
+<ul class="simple">
+<li><p><strong>Course:</strong> Project Euler <span class="math notranslate nohighlight">\(\times\)</span> Lean 4: From Computational Experiments to Formal Proofs (<code class="docutils literal notranslate"><span class="pre">PE-Lean</span> <span class="pre">v0</span></code> — Bespoke 1-on-1 Track)</p></li>
+<li><p><strong>Phase I:</strong> Discrete Summation &amp; Recurrences (<code class="docutils literal notranslate"><span class="pre">Week</span> <span class="pre">1</span></code>–<code class="docutils literal notranslate"><span class="pre">Week</span> <span class="pre">3</span></code>)</p></li>
+<li><p><strong>Unified Environment:</strong> SageMath + <strong>Lean 4 (<code class="docutils literal notranslate"><span class="pre">v4.36+</span></code>) with <code class="docutils literal notranslate"><span class="pre">Mathlib</span></code></strong> (<a class="reference external" href="https://live.lean-lang.org">live.lean-lang.org</a> )</p></li>
+<li><p><strong>Allowed Lean 4 Tactics &amp; Library Scope:</strong> <code class="docutils literal notranslate"><span class="pre">induction</span></code>, <code class="docutils literal notranslate"><span class="pre">omega</span></code>, <code class="docutils literal notranslate"><span class="pre">ring</span></code> (<code class="docutils literal notranslate"><span class="pre">Mathlib.Tactic.Ring</span></code>), <code class="docutils literal notranslate"><span class="pre">simp</span></code>, <code class="docutils literal notranslate"><span class="pre">rw</span></code>, <code class="docutils literal notranslate"><span class="pre">by_cases</span></code>, <code class="docutils literal notranslate"><span class="pre">rcases</span></code>, <code class="docutils literal notranslate"><span class="pre">calc</span></code>. <strong>Banned:</strong> pre-packaged finite-sum theorems such as <code class="docutils literal notranslate"><span class="pre">Finset.sum_range_id</span></code>.</p></li>
+</ul>
+<div class="cell tag_setup docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">gcd</span><span class="p">,</span> <span class="n">lcm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s2">"figure.figsize"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mf">3.4</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s2">"axes.grid"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Week 01 environment initialized."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="stage-pipeline-formalization">
+<h2>3-Stage Pipeline &amp; Formalization<a class="headerlink" href="#stage-pipeline-formalization" title="Link to this heading">#</a></h2>
+<p>The classic shortcoming of solving Project Euler problems the traditional way is simple: <strong>your script prints a number, the website flashes a green checkmark, and no reusable mathematical structure or formal guarantee is left behind.</strong> Across Weeks 1–12, getting the numerical answer is merely the <em>first experimental signal</em>. True completion means <strong>compiling the theorem behind your algorithmic speedup through the Lean 4 kernel with zero <code class="docutils literal notranslate"><span class="pre">sorry</span></code>s.</strong></p>
+<p>Every problem in this course runs through a strict three-stage pipeline established here in Week 01:</p>
+<ol class="arabic simple">
+<li><p><strong>Stage 1 — Brute-Force &amp; Data Mining:</strong> Ignore massive scale (<span class="math notranslate nohighlight">\(N = 10^{15}\)</span>) first. Write the most transparent <span class="math notranslate nohighlight">\(O(N)\)</span> implementation faithful to the problem statement, sample <span class="math notranslate nohighlight">\(N = 0, 1, \dots, 35\)</span>, benchmark runtime growth, and inspect differences and periodic structure.</p></li>
+<li><p><strong>Stage 2 — Pattern Recognition, Trial-and-Error Log &amp; Conjecture:</strong> Record failed conjectures and minimal counterexamples honestly, derive the <span class="math notranslate nohighlight">\(O(1)\)</span> or <span class="math notranslate nohighlight">\(O(\log N)\)</span> fast algorithm, and split <em>“fast algorithm = brute-force specification”</em> into <span class="math notranslate nohighlight">\(3\)</span>–<span class="math notranslate nohighlight">\(4\)</span> single-purpose lemmas.</p></li>
+<li><p><strong>Stage 3 — Formalization &amp; Kernel Check (Lean 4 + <code class="docutils literal notranslate"><span class="pre">Mathlib</span></code>):</strong></p>
+<ul class="simple">
+<li><p><strong>Strict Decoupling of <code class="docutils literal notranslate"><span class="pre">Spec</span></code>, <code class="docutils literal notranslate"><span class="pre">Impl</span></code>, and <code class="docutils literal notranslate"><span class="pre">Proof</span></code>:</strong> Write <code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">bruteForce</span></code> (literal mathematical specification) and <code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">fastFormula</span></code> (fast algorithm) as pure computational functions—never mix proof terms inside algorithm definitions—and prove extensional equality <code class="docutils literal notranslate"><span class="pre">theorem</span> <span class="pre">pe1_impl_eq_spec</span> <span class="pre">(N</span> <span class="pre">:</span> <span class="pre">Nat)</span> <span class="pre">:</span> <span class="pre">fastFormula</span> <span class="pre">N</span> <span class="pre">=</span> <span class="pre">bruteForce</span> <span class="pre">N</span></code>.</p></li>
+<li><p><strong>Natural-Number (<code class="docutils literal notranslate"><span class="pre">Nat</span></code>) Boundary Discipline:</strong> In Lean 4, subtraction on <code class="docutils literal notranslate"><span class="pre">Nat</span></code> is <strong>saturating (truncated) subtraction</strong> (<code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">-</span> <span class="pre">b</span> <span class="pre">=</span> <span class="pre">0</span></code> whenever <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">≤</span> <span class="pre">b</span></code>, e.g., <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">-</span> <span class="pre">1</span> <span class="pre">=</span> <span class="pre">0</span></code>), and <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">/</span> <span class="pre">b</span></code> is <strong>floor division</strong> <span class="math notranslate nohighlight">\(\lfloor a / b \rfloor\)</span>. Identities like <span class="math notranslate nohighlight">\((a + b) - c = a + (b - c)\)</span> and <span class="math notranslate nohighlight">\(d \cdot (n / d) = n\)</span> do <strong>not</strong> hold unconditionally on <code class="docutils literal notranslate"><span class="pre">Nat</span></code>; every subtraction and division step must be guarded explicitly.</p></li>
+</ul>
+</li>
+</ol>
+<div class="highlight-mermaid notranslate"><div class="highlight"><pre><span></span>flowchart LR
+    S1["Stage 1 (Notebook)&lt;br&gt;O(N) Brute-Force &amp; Mod-15 Data Mining"] --&gt; S2["Stage 2 (Conjecture Log)&lt;br&gt;Counterexamples -&gt; O(1) Formula &amp; 3 Lemmas"]
+    S2 --&gt; S3["Stage 3 (Lean 4 + Mathlib)&lt;br&gt;Decoupled Spec vs. Impl &amp; Zero-sorry Proof"]
+</pre></div>
+</div>
+</section>
+<section id="opening-project-euler-1-three-discrete-reefs">
+<h2>1. Opening: Project Euler 1 &amp; Three Discrete Reefs<a class="headerlink" href="#opening-project-euler-1-three-discrete-reefs" title="Link to this heading">#</a></h2>
+<p><strong>Project Euler Problem 1 (Parameterized Form):</strong>
+For any natural number upper bound <span class="math notranslate nohighlight">\(N \in \mathbb{N} = \{0, 1, 2, \dots\}\)</span>, define the sum of all natural numbers <strong>strictly less than <span class="math notranslate nohighlight">\(N\)</span></strong> that are divisible by <span class="math notranslate nohighlight">\(3\)</span> or <span class="math notranslate nohighlight">\(5\)</span>:
+$<span class="math notranslate nohighlight">\(S(N) := \sum_{\substack{0 \le x &lt; N \\ 3 \mid x \,\lor\, 5 \mid x}} x.\)</span>$</p>
+<ul class="simple">
+<li><p><em>Official Benchmark:</em> For <span class="math notranslate nohighlight">\(N = 10\)</span>, the qualifying numbers in <span class="math notranslate nohighlight">\([0, 10)\)</span> are <span class="math notranslate nohighlight">\(0, 3, 5, 6, 9\)</span> (note that <span class="math notranslate nohighlight">\(0\)</span> is divisible by every positive integer and contributes <span class="math notranslate nohighlight">\(+0\)</span>, aligning Python’s <code class="docutils literal notranslate"><span class="pre">range(N)</span></code> seamlessly with Lean 4’s <code class="docutils literal notranslate"><span class="pre">Nat</span></code> base case <span class="math notranslate nohighlight">\(0\)</span>), giving <span class="math notranslate nohighlight">\(S(10) = 23\)</span>. The original problem asks for <span class="math notranslate nohighlight">\(S(1000)\)</span>.</p></li>
+<li><p><em>Scale Upgrade:</em> Push the upper bound to <span class="math notranslate nohighlight">\(N = 10^{15}\)</span> and <span class="math notranslate nohighlight">\(N = 10^{30}\)</span>, where any <span class="math notranslate nohighlight">\(O(N)\)</span> loop is computationally hopeless.</p></li>
+</ul>
+<p>Why start formal verification with such an elementary problem? Because turning an “obvious” inclusion–exclusion formula into a machine-checked theorem immediately exposes <strong>three discrete reefs</strong>:</p>
+<ol class="arabic simple">
+<li><p><strong>Half-Open Interval Offset (<code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">N</span></code> vs. <code class="docutils literal notranslate"><span class="pre">≤</span> <span class="pre">N</span></code>):</strong> The largest candidate strictly below <span class="math notranslate nohighlight">\(N\)</span> is <span class="math notranslate nohighlight">\(N - 1\)</span>, not <span class="math notranslate nohighlight">\(N\)</span>. Whenever <span class="math notranslate nohighlight">\(3 \mid N\)</span> or <span class="math notranslate nohighlight">\(5 \mid N\)</span> (such as <span class="math notranslate nohighlight">\(N = 10\)</span> or <span class="math notranslate nohighlight">\(N = 15\)</span>), forgetting the <span class="math notranslate nohighlight">\(-1\)</span> shift silently corrupts the sum.</p></li>
+<li><p><strong>Staircase Jumps of Floor Division:</strong> Over <span class="math notranslate nohighlight">\(\mathbb{R}\)</span>, <span class="math notranslate nohighlight">\(x \mapsto x / d\)</span> is smooth and linear; over <span class="math notranslate nohighlight">\(\mathbb{N}\)</span>, <span class="math notranslate nohighlight">\(q_d(k) := \lfloor k / d \rfloor\)</span> is a piecewise-constant staircase that stays flat almost everywhere and jumps by <span class="math notranslate nohighlight">\(+1\)</span> exclusively across multiples of <span class="math notranslate nohighlight">\(d\)</span>.</p></li>
+<li><p><strong>Saturating Subtraction on <code class="docutils literal notranslate"><span class="pre">Nat</span></code>:</strong> An inclusion–exclusion formula has the shape <span class="math notranslate nohighlight">\(A + B - C\)</span>. Over <span class="math notranslate nohighlight">\(\mathbb{Z}\)</span>, addition and subtraction associate freely; over Lean 4’s <code class="docutils literal notranslate"><span class="pre">Nat</span></code>, if you do not prove <span class="math notranslate nohighlight">\(C \le A + B\)</span> first, potential truncation at <span class="math notranslate nohighlight">\(0\)</span> blocks every algebraic cancellation!</p></li>
+</ol>
+</section>
+<section id="stage-1-brute-force-data-mining">
+<h2>2. Stage 1: Brute-Force &amp; Data Mining<a class="headerlink" href="#stage-1-brute-force-data-mining" title="Link to this heading">#</a></h2>
+<section id="zero-optimization-specification-and-the-n-10-15-wall">
+<h3>2.1 Zero-Optimization Specification and the <span class="math notranslate nohighlight">\(N = 10^{15}\)</span> Wall<a class="headerlink" href="#zero-optimization-specification-and-the-n-10-15-wall" title="Link to this heading">#</a></h3>
+<p>We begin by writing the literal <span class="math notranslate nohighlight">\(O(N)\)</span> specification <code class="docutils literal notranslate"><span class="pre">brute_pe1(N)</span></code> with zero algebraic shortcuts. Running the cell below prints exact sums and runtimes from <span class="math notranslate nohighlight">\(N = 10\)</span> to <span class="math notranslate nohighlight">\(10^6\)</span>, extrapolates the runtime at <span class="math notranslate nohighlight">\(N = 10^{15}\)</span>, and inspects the step differences <span class="math notranslate nohighlight">\(\Delta S(n) = S(n+1) - S(n)\)</span> alongside <span class="math notranslate nohighlight">\(15\)</span>-element block sums.</p>
+<div class="cell tag_demo docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">brute_pe1</span><span class="p">(</span><span class="n">N</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Stage 1 zero-optimization specification: sum of 0 &lt;= x &lt; N divisible by 3 or 5."""</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="p">)</span> <span class="k">if</span> <span class="n">x</span> <span class="o">%</span> <span class="mi">3</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">x</span> <span class="o">%</span> <span class="mi">5</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'Bound N'</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="s1">'Exact Sum S(N)'</span><span class="si">:</span><span class="s2">&lt;16</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="s1">'O(N) Time (ms)'</span><span class="si">:</span><span class="s2">&lt;14</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">46</span><span class="p">)</span>
+<span class="n">t_1e6</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="k">for</span> <span class="n">N</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">4</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="o">**</span><span class="mi">6</span><span class="p">]:</span>
+    <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="n">val</span> <span class="o">=</span> <span class="n">brute_pe1</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+    <span class="n">dt_ms</span> <span class="o">=</span> <span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1000.0</span>
+    <span class="k">if</span> <span class="n">N</span> <span class="o">==</span> <span class="mi">10</span><span class="o">**</span><span class="mi">6</span><span class="p">:</span>
+        <span class="n">t_1e6</span> <span class="o">=</span> <span class="n">dt_ms</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">N</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">val</span><span class="si">:</span><span class="s2">&lt;16</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">dt_ms</span><span class="si">:</span><span class="s2">10.3f</span><span class="si">}</span><span class="s2"> ms"</span><span class="p">)</span>
+
+<span class="n">est_years</span> <span class="o">=</span> <span class="p">(</span><span class="n">t_1e6</span> <span class="o">/</span> <span class="mf">1000.0</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">10</span><span class="o">**</span><span class="mi">15</span> <span class="o">/</span> <span class="mi">10</span><span class="o">**</span><span class="mi">6</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">365.25</span> <span class="o">*</span> <span class="mi">86400</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">[Scaling Wall] Extrapolated O(N) runtime at N = 10^15: ~</span><span class="si">{</span><span class="n">est_years</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> years!"</span><span class="p">)</span>
+
+<span class="n">S_small</span> <span class="o">=</span> <span class="p">[</span><span class="n">brute_pe1</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">32</span><span class="p">)]</span>
+<span class="n">Delta_S</span> <span class="o">=</span> <span class="p">[</span><span class="n">S_small</span><span class="p">[</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">S_small</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">31</span><span class="p">)]</span>
+<span class="n">block_sums</span> <span class="o">=</span> <span class="p">[</span><span class="n">brute_pe1</span><span class="p">(</span><span class="mi">15</span> <span class="o">*</span> <span class="p">(</span><span class="n">q</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span> <span class="o">-</span> <span class="n">brute_pe1</span><span class="p">(</span><span class="mi">15</span> <span class="o">*</span> <span class="n">q</span><span class="p">)</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"S(0..20)       ="</span><span class="p">,</span> <span class="n">S_small</span><span class="p">[:</span><span class="mi">21</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Delta S(0..20) ="</span><span class="p">,</span> <span class="n">Delta_S</span><span class="p">[:</span><span class="mi">21</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Mod-15 block sums B_0..B_5 ="</span><span class="p">,</span> <span class="n">block_sums</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="visualizing-the-modulo-15-staircase-two-empirical-signals">
+<h3>2.2 Visualizing the Modulo-15 Staircase &amp; Two Empirical Signals<a class="headerlink" href="#visualizing-the-modulo-15-staircase-two-empirical-signals" title="Link to this heading">#</a></h3>
+<p>Running the visualization cell below plots the cumulative staircase <span class="math notranslate nohighlight">\(S(N)\)</span> for <span class="math notranslate nohighlight">\(0 \le N \le 31\)</span> alongside the modulo-<span class="math notranslate nohighlight">\(15\)</span> block increments <span class="math notranslate nohighlight">\(B_q = S(15(q+1)) - S(15q)\)</span>.</p>
+<div class="cell tag_demo docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">ax1</span><span class="p">,</span> <span class="n">ax2</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+
+<span class="n">ns</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">32</span><span class="p">))</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">ns</span><span class="p">,</span> <span class="n">S_small</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="s2">"post"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#1d4ed8"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">hit</span> <span class="ow">in</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">31</span><span class="p">)</span> <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">3</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">5</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]:</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">scatter</span><span class="p">([</span><span class="n">hit</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="n">S_small</span><span class="p">[</span><span class="n">hit</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#dc2626"</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">24</span><span class="p">)</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Cumulative Sum S(N) &amp; Jump Points (N = 0..31)"</span><span class="p">)</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Upper Bound N"</span><span class="p">)</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"S(N)"</span><span class="p">)</span>
+
+<span class="n">qs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">qs</span><span class="p">,</span> <span class="n">block_sums</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#059669"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.85</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">qs</span><span class="p">,</span> <span class="p">[</span><span class="mi">105</span> <span class="o">*</span> <span class="n">q</span> <span class="o">+</span> <span class="mi">45</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">qs</span><span class="p">],</span> <span class="s2">"o--"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#0f172a"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"105q + 45"</span><span class="p">)</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Mod-15 Block Sums B_q = S(15(q+1)) - S(15q)"</span><span class="p">)</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Block Index q"</span><span class="p">)</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Block Sum B_q"</span><span class="p">)</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Inspecting the exact boundary transitions across <span class="math notranslate nohighlight">\(N = 0 \dots 17\)</span> reveals how the three floor quotients <span class="math notranslate nohighlight">\((\lfloor k/3 \rfloor, \lfloor k/5 \rfloor, \lfloor k/15 \rfloor)\)</span> at <span class="math notranslate nohighlight">\(k = N - 1\)</span> drive every jump of <span class="math notranslate nohighlight">\(S(N)\)</span>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Bound <span class="math notranslate nohighlight">\(N\)</span></p></th>
+<th class="head text-center"><p>Last Candidate <span class="math notranslate nohighlight">\(k = N - 1\)</span></p></th>
+<th class="head text-center"><p>Step <span class="math notranslate nohighlight">\(\Delta S(N-1)\)</span></p></th>
+<th class="head text-center"><p>Cumulative <span class="math notranslate nohighlight">\(S(N)\)</span></p></th>
+<th class="head text-center"><p>Quotients <span class="math notranslate nohighlight">\((\lfloor k/3 \rfloor, \lfloor k/5 \rfloor, \lfloor k/15 \rfloor)\)</span></p></th>
+<th class="head text-left"><p>Boundary Event</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\text{none (truncates to } 0\text{)}\)</span></p></td>
+<td class="text-center"><p>—</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\((0, 0, 0)\)</span></p></td>
+<td class="text-left"><p>Empty range <span class="math notranslate nohighlight">\([0, 0)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><span class="math notranslate nohighlight">\(1\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(+0\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\((0, 0, 0)\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(x = 0\)</span> divides <span class="math notranslate nohighlight">\(3, 5, 15\)</span>, adds <span class="math notranslate nohighlight">\(+0\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><span class="math notranslate nohighlight">\(3\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(2\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(+0\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\((0, 0, 0)\)</span></p></td>
+<td class="text-left"><p>Neither <span class="math notranslate nohighlight">\(1\)</span> nor <span class="math notranslate nohighlight">\(2\)</span> is divisible by <span class="math notranslate nohighlight">\(3\)</span> or <span class="math notranslate nohighlight">\(5\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><span class="math notranslate nohighlight">\(4\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(3\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\mathbf{+3}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\mathbf{3}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\((\mathbf{1}, 0, 0)\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(k = 3\)</span> triggers first jump <span class="math notranslate nohighlight">\(\lfloor k/3 \rfloor: 0 \to 1\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><span class="math notranslate nohighlight">\(6\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(5\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\mathbf{+5}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\mathbf{8}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\((1, \mathbf{1}, 0)\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(k = 5\)</span> triggers <span class="math notranslate nohighlight">\(\lfloor k/5 \rfloor: 0 \to 1\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><span class="math notranslate nohighlight">\(10\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(9\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\mathbf{+9}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\mathbf{23}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\((\mathbf{3}, 1, 0)\)</span></p></td>
+<td class="text-left"><p><strong>PE 1 Sample:</strong> <span class="math notranslate nohighlight">\(3 + 5 + 6 + 9 = 23\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><span class="math notranslate nohighlight">\(11\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(10\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\mathbf{+10}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\mathbf{33}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\((3, \mathbf{2}, 0)\)</span></p></td>
+<td class="text-left"><p><strong>Boundary Trap:</strong> <span class="math notranslate nohighlight">\(x = 10\)</span> enters only at <span class="math notranslate nohighlight">\(N = 11\)</span>!</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><span class="math notranslate nohighlight">\(15\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(14\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(+0\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(45\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\((4, 2, 0)\)</span></p></td>
+<td class="text-left"><p>End of first period <span class="math notranslate nohighlight">\([0, 15)\)</span>; no positive multiple of <span class="math notranslate nohighlight">\(15\)</span> yet</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><span class="math notranslate nohighlight">\(16\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(15\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\mathbf{+15}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\mathbf{60}\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\((\mathbf{5}, \mathbf{3}, \mathbf{1})\)</span></p></td>
+<td class="text-left"><p><strong>3-Channel Resonance:</strong> <span class="math notranslate nohighlight">\(k = 15\)</span> increments all three quotients!</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Two structural signals stand out immediately from Stage 1:</p>
+<ol class="arabic simple">
+<li><p><strong>Modulo-15 Periodicity &amp; Arithmetic Block Growth:</strong> The predicate <span class="math notranslate nohighlight">\((3 \mid x \lor 5 \mid x)\)</span> is periodic with period <span class="math notranslate nohighlight">\(\operatorname{lcm}(3, 5) = 15\)</span>, hitting <span class="math notranslate nohighlight">\(5 + 3 - 1 = 7\)</span> residues <span class="math notranslate nohighlight">\(r \in \{0, 3, 5, 6, 9, 10, 12\}\)</span> in every block <span class="math notranslate nohighlight">\([15q,\, 15q + 14]\)</span>. Hence the <span class="math notranslate nohighlight">\(q\)</span>-th block sum is
+$<span class="math notranslate nohighlight">\(B_q = \sum_{r \in \{0,3,5,6,9,10,12\}} (15q + r) = 7 \cdot 15q + 45 = 105q + 45,\)</span><span class="math notranslate nohighlight">\(
+predicting quadratic growth \)</span>S(N) \sim \frac{7}{15} \cdot \frac{N^2}{2} = \frac{7}{30}N^2 \approx 0.2333\dots N^2$.</p></li>
+<li><p><strong>Decimal Digit Fractal at Powers of <span class="math notranslate nohighlight">\(10\)</span>:</strong> Look at the exact values <span class="math notranslate nohighlight">\(S(10) = 23\)</span>, <span class="math notranslate nohighlight">\(S(100) = 2318\)</span>, <span class="math notranslate nohighlight">\(S(1000) = 233168\)</span>, <span class="math notranslate nohighlight">\(S(10^6) = 233333166668\)</span>. Why do repeating strings of <code class="docutils literal notranslate"><span class="pre">3</span></code>s and <code class="docutils literal notranslate"><span class="pre">6</span></code>s emerge so cleanly? Stage 2’s closed form will explain this in two lines of modular arithmetic.</p></li>
+</ol>
+</section>
+</section>
+<section id="stage-2-pattern-recognition-trial-and-error-log-conjecture">
+<h2>3. Stage 2: Pattern Recognition, Trial-and-Error Log &amp; Conjecture<a class="headerlink" href="#stage-2-pattern-recognition-trial-and-error-log-conjecture" title="Link to this heading">#</a></h2>
+<section id="lab-trial-and-error-log-hunting-counterexamples-before-proving-theorems">
+<h3>3.1 Lab Trial-and-Error Log: Hunting Counterexamples Before Proving Theorems<a class="headerlink" href="#lab-trial-and-error-log-hunting-counterexamples-before-proving-theorems" title="Link to this heading">#</a></h3>
+<p>In real mathematical experimentation, first-draft formulas frequently harbor boundary bugs. Let <span class="math notranslate nohighlight">\(T_k := \sum_{j=1}^{k} j = \frac{k(k+1)}{2}\)</span> denote the <span class="math notranslate nohighlight">\(k\)</span>-th triangular number, so the multiples of <span class="math notranslate nohighlight">\(d\)</span> in <span class="math notranslate nohighlight">\([1, k]\)</span> sum to <span class="math notranslate nohighlight">\(d \cdot T_{\lfloor k/d \rfloor}\)</span>. Here is the authentic three-step refinement log from naive draft to airtight conjecture:</p>
+<ul class="simple">
+<li><p><strong>Failed Conjecture v1 (Half-Open Interval Off-by-One):</strong>
+<em>Draft:</em> <span class="math notranslate nohighlight">\(F_{\text{v1}}(N) = 3 T_{\lfloor N/3 \rfloor} + 5 T_{\lfloor N/5 \rfloor} - 15 T_{\lfloor N/15 \rfloor}\)</span>.
+<em>Counterexample:</em> Matches at <span class="math notranslate nohighlight">\(N = 0, 1, 2\)</span>, then <strong>fails at <span class="math notranslate nohighlight">\(N = 3\)</span></strong> (<span class="math notranslate nohighlight">\(F_{\text{v1}}(3) = 3 \neq 0 = S(3)\)</span>) and at the official sample <strong><span class="math notranslate nohighlight">\(N = 10\)</span></strong> (<span class="math notranslate nohighlight">\(F_{\text{v1}}(10) = 33 \neq 23\)</span>)! Using <span class="math notranslate nohighlight">\(N\)</span> instead of <span class="math notranslate nohighlight">\(N - 1\)</span> erroneously includes <span class="math notranslate nohighlight">\(x = N\)</span> whenever <span class="math notranslate nohighlight">\(3 \mid N\)</span> or <span class="math notranslate nohighlight">\(5 \mid N\)</span>.</p></li>
+<li><p><strong>Failed Conjecture v2 (Missing Overlap Subtraction — The False-Positive Sample Trap!):</strong>
+<em>Draft:</em> Fix the bound to <span class="math notranslate nohighlight">\(k = \max(0, N - 1)\)</span> and add the two channels: <span class="math notranslate nohighlight">\(F_{\text{v2}}(N) = 3 T_{\lfloor k/3 \rfloor} + 5 T_{\lfloor k/5 \rfloor}\)</span>.
+<em>Counterexample:</em> <strong>This bug passes <span class="math notranslate nohighlight">\(16\)</span> consecutive tests <span class="math notranslate nohighlight">\(N = 0, 1, \dots, 15\)</span>—including the official PE 1 sample <span class="math notranslate nohighlight">\(F_{\text{v2}}(10) = 23\)</span>!</strong> It fails for the very first time at <strong><span class="math notranslate nohighlight">\(N = 16\)</span></strong> (<span class="math notranslate nohighlight">\(F_{\text{v2}}(16) = 75 \neq 60 = S(16)\)</span>), double-counting <span class="math notranslate nohighlight">\(x = 15\)</span>. <em>Lesson: passing a benchmark test case is never a proof.</em></p></li>
+<li><p><strong>Refined Conjecture v3 (<span class="math notranslate nohighlight">\(N = 0\)</span> Signed Floor vs. Unsigned <code class="docutils literal notranslate"><span class="pre">Nat</span></code> Truncation):</strong>
+<em>Formula:</em> Subtract the <span class="math notranslate nohighlight">\(\operatorname{lcm}(3, 5) = 15\)</span> overlap: <span class="math notranslate nohighlight">\(F(N) = 3 T_{\lfloor k/3 \rfloor} + 5 T_{\lfloor k/5 \rfloor} - 15 T_{\lfloor k/15 \rfloor}\)</span>.
+<em>Subtlety at <span class="math notranslate nohighlight">\(N = 0\)</span>:</em> In Python, <code class="docutils literal notranslate"><span class="pre">(0</span> <span class="pre">-</span> <span class="pre">1)</span> <span class="pre">//</span> <span class="pre">3</span> <span class="pre">==</span> <span class="pre">-1</span></code> happens to survive only because <span class="math notranslate nohighlight">\(T_{-1} = (-1)(0)//2 = 0\)</span>; in C++/Rust <code class="docutils literal notranslate"><span class="pre">uint64_t</span></code>, <code class="docutils literal notranslate"><span class="pre">(0ULL</span> <span class="pre">-</span> <span class="pre">1)</span> <span class="pre">/</span> <span class="pre">3</span></code> underflows catastrophically! Aligning explicitly with Lean 4’s saturating <code class="docutils literal notranslate"><span class="pre">Nat</span></code> subtraction <span class="math notranslate nohighlight">\(k = N \overset{.}{-} 1 := \max(0, N - 1)\)</span> sets <span class="math notranslate nohighlight">\(k = 0\)</span> at <span class="math notranslate nohighlight">\(N = 0\)</span>, giving <span class="math notranslate nohighlight">\(T_0 = 0\)</span> cleanly in every language.</p></li>
+</ul>
+<p>Running the cell below executes an automated counterexample hunter on <code class="docutils literal notranslate"><span class="pre">v1</span></code>, <code class="docutils literal notranslate"><span class="pre">v2</span></code>, and <code class="docutils literal notranslate"><span class="pre">fast_pe1</span></code>, evaluates <span class="math notranslate nohighlight">\(S(10^{15})\)</span> and <span class="math notranslate nohighlight">\(S(10^{30})\)</span> in microseconds, and verifies the exact closed form for <span class="math notranslate nohighlight">\(S(10^m)\)</span>.</p>
+<div class="cell tag_demo docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">tri</span><span class="p">(</span><span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">k</span> <span class="o">*</span> <span class="p">(</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span> <span class="o">//</span> <span class="mi">2</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">conjecture_v1_off_by_one</span><span class="p">(</span><span class="n">N</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">return</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">tri</span><span class="p">(</span><span class="n">N</span> <span class="o">//</span> <span class="mi">3</span><span class="p">)</span> <span class="o">+</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">tri</span><span class="p">(</span><span class="n">N</span> <span class="o">//</span> <span class="mi">5</span><span class="p">)</span> <span class="o">-</span> <span class="mi">15</span> <span class="o">*</span> <span class="n">tri</span><span class="p">(</span><span class="n">N</span> <span class="o">//</span> <span class="mi">15</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">conjecture_v2_no_ie</span><span class="p">(</span><span class="n">N</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">N</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">tri</span><span class="p">(</span><span class="n">k</span> <span class="o">//</span> <span class="mi">3</span><span class="p">)</span> <span class="o">+</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">tri</span><span class="p">(</span><span class="n">k</span> <span class="o">//</span> <span class="mi">5</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fast_pe1</span><span class="p">(</span><span class="n">N</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Stage 2 verified O(1) algorithm aligned with Lean 4 Nat saturating subtraction."""</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">N</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="k">else</span> <span class="p">(</span><span class="n">N</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">tri</span><span class="p">(</span><span class="n">k</span> <span class="o">//</span> <span class="mi">3</span><span class="p">)</span> <span class="o">+</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">tri</span><span class="p">(</span><span class="n">k</span> <span class="o">//</span> <span class="mi">5</span><span class="p">)</span> <span class="o">-</span> <span class="mi">15</span> <span class="o">*</span> <span class="n">tri</span><span class="p">(</span><span class="n">k</span> <span class="o">//</span> <span class="mi">15</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">first_counterexample</span><span class="p">(</span><span class="n">cand_fn</span><span class="p">,</span> <span class="n">spec_fn</span><span class="p">,</span> <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">200</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">limit</span><span class="p">):</span>
+        <span class="n">got</span><span class="p">,</span> <span class="n">exp</span> <span class="o">=</span> <span class="n">cand_fn</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">spec_fn</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">got</span> <span class="o">!=</span> <span class="n">exp</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">got</span><span class="p">,</span> <span class="n">exp</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"[Log 1] v1 first counterexample (N, got, expected):"</span><span class="p">,</span> <span class="n">first_counterexample</span><span class="p">(</span><span class="n">conjecture_v1_off_by_one</span><span class="p">,</span> <span class="n">brute_pe1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"[Log 2] v2 first counterexample (N, got, expected):"</span><span class="p">,</span> <span class="n">first_counterexample</span><span class="p">(</span><span class="n">conjecture_v2_no_ie</span><span class="p">,</span> <span class="n">brute_pe1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"[Log 3] fast_pe1 counterexample on N = 0..2000    :"</span><span class="p">,</span> <span class="n">first_counterexample</span><span class="p">(</span><span class="n">fast_pe1</span><span class="p">,</span> <span class="n">brute_pe1</span><span class="p">,</span> <span class="mi">2001</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Official PE 1 S(1000) ="</span><span class="p">,</span> <span class="n">fast_pe1</span><span class="p">(</span><span class="mi">1000</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Scaled-up S(10^15)    ="</span><span class="p">,</span> <span class="n">fast_pe1</span><span class="p">(</span><span class="mi">10</span><span class="o">**</span><span class="mi">15</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Scaled-up S(10^30)    ="</span><span class="p">,</span> <span class="n">fast_pe1</span><span class="p">(</span><span class="mi">10</span><span class="o">**</span><span class="mi">30</span><span class="p">))</span>
+<span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">fast_pe1</span><span class="p">(</span><span class="mi">10</span><span class="o">**</span><span class="n">m</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">7</span> <span class="o">*</span> <span class="mi">10</span><span class="o">**</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">m</span><span class="p">)</span> <span class="o">-</span> <span class="mi">5</span> <span class="o">*</span> <span class="mi">10</span><span class="o">**</span><span class="n">m</span> <span class="o">+</span> <span class="mi">40</span><span class="p">)</span> <span class="o">//</span> <span class="mi">30</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">25</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<blockquote>
+<div><p><strong>Tip — Why <span class="math notranslate nohighlight">\(S(10^m) = 2\underbrace{33\dots 3}_{m-1}1\underbrace{66\dots 6}_{m-2}8\)</span> for every <span class="math notranslate nohighlight">\(m \ge 2\)</span>:</strong></p>
+</div></blockquote>
+<blockquote>
+<div><p>In <span class="math notranslate nohighlight">\(\mathbb{Z}/15\mathbb{Z}\)</span>, <span class="math notranslate nohighlight">\(10^2 = 100 = 6 \cdot 15 + 10 \equiv 10 \pmod{15}\)</span>—so <strong><span class="math notranslate nohighlight">\(10\)</span> is an idempotent modulo <span class="math notranslate nohighlight">\(15\)</span>!</strong></p>
+</div></blockquote>
+<p>Consequently, <span class="math notranslate nohighlight">\(10^m - 1 \equiv 9 \pmod{15}\)</span> for <em>every</em> <span class="math notranslate nohighlight">\(m \ge 1\)</span>, giving exact quotients <span class="math notranslate nohighlight">\(\lfloor (10^m-1)/3 \rfloor = (10^m-1)/3\)</span>, <span class="math notranslate nohighlight">\(\lfloor (10^m-1)/5 \rfloor = 2\cdot 10^{m-1} - 1\)</span>, and <span class="math notranslate nohighlight">\(\lfloor (10^m-1)/15 \rfloor = (2\cdot 10^{m-1}-2)/3\)</span>.</p>
+<p>Substituting into <span class="math notranslate nohighlight">\(3T_{q_3} + 5T_{q_5} - 15T_{q_{15}}\)</span> yields <span class="math notranslate nohighlight">\(\frac{7 \cdot 10^{2m} - 5 \cdot 10^m + 40}{30} = \frac{7}{30}10^{2m} - \frac{1}{6}10^m + \frac{4}{3}\)</span>, blending <span class="math notranslate nohighlight">\(\frac{7}{30} = 0.2333\dots\)</span> with <span class="math notranslate nohighlight">\(-\frac{1}{6} = -0.1666\dots\)</span>!</p>
+</section>
+<section id="separating-algorithm-from-theorem-modular-three-lemma-blueprint">
+<h3>3.2 Separating Algorithm from Theorem: Modular Three-Lemma Blueprint<a class="headerlink" href="#separating-algorithm-from-theorem-modular-three-lemma-blueprint" title="Link to this heading">#</a></h3>
+<p>Before touching Lean 4, we draw a sharp boundary between our <strong>computational functions</strong> (<code class="docutils literal notranslate"><span class="pre">bruteForce</span></code> and <code class="docutils literal notranslate"><span class="pre">fastFormula</span></code>) and our <strong>proof architecture</strong>, decomposing extensional equality into three single-purpose lemmas plus an inductive step bridge:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Layer</p></th>
+<th class="head text-left"><p>Lean 4 Identifier</p></th>
+<th class="head text-left"><p>Precise Mathematical Statement</p></th>
+<th class="head text-left"><p>Discrete Obstacle Solved &amp; Primary Tactics</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Specification (<code class="docutils literal notranslate"><span class="pre">Spec</span></code>)</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">bruteForce</span> <span class="pre">N</span></code></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(S_0 = 0,\; S_{n+1} = S_n + \mathbf{1}_{3 \mid n \lor 5 \mid n} \cdot n\)</span></p></td>
+<td class="text-left"><p>Zero-optimization recursive ground truth</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Implementation (<code class="docutils literal notranslate"><span class="pre">Impl</span></code>)</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">fastFormula</span> <span class="pre">N</span></code></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(F(N) = 3 T_{\lfloor (N\overset{.}{-}1)/3 \rfloor} + 5 T_{\lfloor (N\overset{.}{-}1)/5 \rfloor} - 15 T_{\lfloor (N\overset{.}{-}1)/15 \rfloor}\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(O(1)\)</span> arithmetic formula using <code class="docutils literal notranslate"><span class="pre">Nat</span></code> monus <span class="math notranslate nohighlight">\(\overset{.}{-}\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Core Lemma 1</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">tri_succ</span></code></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\forall k \in \mathbb{N},\; T_{k+1} = T_k + (k + 1)\)</span></p></td>
+<td class="text-left"><p>Nonlinear division by <span class="math notranslate nohighlight">\(2\)</span> in <span class="math notranslate nohighlight">\(\lfloor (k+1)(k+2)/2 \rfloor\)</span> (<code class="docutils literal notranslate"><span class="pre">ring</span></code> + <code class="docutils literal notranslate"><span class="pre">omega</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Core Lemma 2</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">channel_step</span></code></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\forall n \in \mathbb{N},\; d \cdot T_{\lfloor n/d \rfloor} = d \cdot T_{\lfloor (n\overset{.}{-}1)/d \rfloor} + \mathbf{1}_{d \mid n} \cdot n\)</span></p></td>
+<td class="text-left"><p>Exact <span class="math notranslate nohighlight">\(+n\)</span> vs. <span class="math notranslate nohighlight">\(+0\)</span> jump of <span class="math notranslate nohighlight">\(\lfloor n/d \rfloor\)</span> across multiples (<code class="docutils literal notranslate"><span class="pre">rcases</span></code> + <code class="docutils literal notranslate"><span class="pre">ring</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Core Lemma 3</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ie_no_underflow</span></code></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\forall k \in \mathbb{N},\; 15 \cdot T_{\lfloor k/15 \rfloor} \le 3 \cdot T_{\lfloor k/3 \rfloor}\)</span></p></td>
+<td class="text-left"><p>Guards <code class="docutils literal notranslate"><span class="pre">Nat</span></code> subtraction against underflow truncation (<code class="docutils literal notranslate"><span class="pre">induction</span></code> + <code class="docutils literal notranslate"><span class="pre">omega</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Step Bridge <span class="math notranslate nohighlight">\(\to\)</span> Main</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">fastFormula_succ</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">pe1_impl_eq_spec</span></code></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(F(n+1) = F(n) + \mathbf{1}_{3 \mid n \lor 5 \mid n} \cdot n \implies \forall N,\; F(N) = S_N\)</span></p></td>
+<td class="text-left"><p>4-case inclusion–exclusion cancellation <span class="math notranslate nohighlight">\((+n)+(+n)-(+n) = +n\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-mermaid notranslate"><div class="highlight"><pre><span></span>flowchart TD
+    L1["Lemma 1: tri_succ&lt;br&gt;T_{k+1} = T_k + (k + 1)"] --&gt; L2["Lemma 2: channel_step&lt;br&gt;d*T_{n/d} = d*T_{(n-1)/d} + [d|n]*n"]
+    L2 --&gt; L3["Lemma 3: ie_no_underflow&lt;br&gt;15*T_{k/15} &lt;= 3*T_{k/3} (Nat subtraction guard)"]
+    L2 --&gt; B["Step Bridge: fastFormula_succ&lt;br&gt;3-channel (3, 5, 15) inclusion-exclusion step"]
+    L3 --&gt; B
+    B --&gt; M["Main Theorem: pe1_impl_eq_spec&lt;br&gt;forall N : Nat, fastFormula N = bruteForce N"]
+</pre></div>
+</div>
+</section>
+<section id="two-proof-routes-compared-stepwise-induction-vs-modulo-15-residue-splitting">
+<h3>3.3 Two Proof Routes Compared: Stepwise Induction vs. Modulo-15 Residue Splitting<a class="headerlink" href="#two-proof-routes-compared-stepwise-induction-vs-modulo-15-residue-splitting" title="Link to this heading">#</a></h3>
+<p>Why prove <code class="docutils literal notranslate"><span class="pre">pe1_impl_eq_spec</span></code> via <strong>stepwise induction + <code class="docutils literal notranslate"><span class="pre">channel_step</span></code></strong> rather than expanding <span class="math notranslate nohighlight">\(k = N - 1 = 15q + r\)</span> directly?</p>
+<ul class="simple">
+<li><p><strong>Direct Modulo-15 Expansion (<span class="math notranslate nohighlight">\(r \in \{0, \dots, 14\}\)</span>):</strong> Fixing the remainder <span class="math notranslate nohighlight">\(r = k \bmod 15\)</span> linearizes all three floor divisions simultaneously: <span class="math notranslate nohighlight">\(\lfloor (15q+r)/3 \rfloor = 5q + \lfloor r/3 \rfloor\)</span>, <span class="math notranslate nohighlight">\(\lfloor (15q+r)/5 \rfloor = 3q + \lfloor r/5 \rfloor\)</span>, and <span class="math notranslate nohighlight">\(\lfloor (15q+r)/15 \rfloor = q\)</span>. However, plugging those into <span class="math notranslate nohighlight">\(T_m = \lfloor m(m+1)/2 \rfloor\)</span> over <code class="docutils literal notranslate"><span class="pre">Nat</span></code> requires splitting across <span class="math notranslate nohighlight">\(15\)</span> remainders <em>and</em> the parity of <span class="math notranslate nohighlight">\(q\)</span> (<span class="math notranslate nohighlight">\(30\)</span> quadratic branches!).</p></li>
+<li><p><strong>Inductive Boundary-Jump Route:</strong> Taking a single step <span class="math notranslate nohighlight">\(N = n \to n + 1\)</span> collapses quadratic triangular numbers into linear jumps <span class="math notranslate nohighlight">\(+n\)</span> or <span class="math notranslate nohighlight">\(+0\)</span> via <code class="docutils literal notranslate"><span class="pre">tri_succ</span></code>, leaving only <span class="math notranslate nohighlight">\(4\)</span> clean divisibility cases (<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">%</span> <span class="pre">3</span> <span class="pre">=</span> <span class="pre">0</span></code> vs. <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">%</span> <span class="pre">5</span> <span class="pre">=</span> <span class="pre">0</span></code>)! Better yet, <strong>once <code class="docutils literal notranslate"><span class="pre">fastFormula</span> <span class="pre">=</span> <span class="pre">bruteForce</span></code> is proved, we can transport the modulo-15 block theorem <span class="math notranslate nohighlight">\(F(15(q+1)) = F(15q) + 105q + 45\)</span> from <code class="docutils literal notranslate"><span class="pre">bruteForce</span></code> in two lines!</strong></p></li>
+</ul>
+</section>
+<section id="practice-1-non-coprime-two-channel-inclusionexclusion">
+<h3>3.4 Practice 1: Non-Coprime Two-Channel Inclusion–Exclusion<a class="headerlink" href="#practice-1-non-coprime-two-channel-inclusionexclusion" title="Link to this heading">#</a></h3>
+<p>In PE 1, <span class="math notranslate nohighlight">\(a = 3\)</span> and <span class="math notranslate nohighlight">\(b = 5\)</span> are coprime (<span class="math notranslate nohighlight">\(\gcd(3, 5) = 1\)</span>), hiding a classic trap: <span class="math notranslate nohighlight">\(\operatorname{lcm}(3, 5) = 15\)</span> happens to equal the product <span class="math notranslate nohighlight">\(3 \times 5 = 15\)</span>. What happens when <span class="math notranslate nohighlight">\(\gcd(a, b) &gt; 1\)</span>, such as <span class="math notranslate nohighlight">\((a, b) = (4, 6)\)</span> or <span class="math notranslate nohighlight">\((12, 18)\)</span>?</p>
+<p>Complete the cell below to:</p>
+<ol class="arabic simple">
+<li><p>Implement <code class="docutils literal notranslate"><span class="pre">brute_ab(N,</span> <span class="pre">a,</span> <span class="pre">b)</span></code>: the exact <span class="math notranslate nohighlight">\(O(N)\)</span> sum of <span class="math notranslate nohighlight">\(0 \le x &lt; N\)</span> divisible by <span class="math notranslate nohighlight">\(a\)</span> or <span class="math notranslate nohighlight">\(b\)</span>.</p></li>
+<li><p>Implement <code class="docutils literal notranslate"><span class="pre">wrong_prod_ab(N,</span> <span class="pre">a,</span> <span class="pre">b)</span></code>: the buggy formula that subtracts <span class="math notranslate nohighlight">\((a \cdot b) \, T_{\lfloor k / (ab) \rfloor}\)</span> (with <span class="math notranslate nohighlight">\(k = \max(0, N - 1)\)</span>), and find its minimal counterexample <code class="docutils literal notranslate"><span class="pre">ce_4_6</span> <span class="pre">=</span> <span class="pre">(N_min,</span> <span class="pre">got,</span> <span class="pre">expected)</span></code> on <span class="math notranslate nohighlight">\((a, b) = (4, 6)\)</span> using <code class="docutils literal notranslate"><span class="pre">first_counterexample</span></code>.</p></li>
+<li><p>Implement <code class="docutils literal notranslate"><span class="pre">fast_lcm_ab(N,</span> <span class="pre">a,</span> <span class="pre">b)</span></code> using <span class="math notranslate nohighlight">\(L = \operatorname{lcm}(a, b)\)</span>, and compute <code class="docutils literal notranslate"><span class="pre">ans_12_18</span></code> for <span class="math notranslate nohighlight">\((a, b) = (12, 18)\)</span> at <span class="math notranslate nohighlight">\(N = 10^{18}\)</span>.</p></li>
+</ol>
+<div class="cell tag_exercise docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">brute_ab</span><span class="p">(</span><span class="n">N</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="c1"># TODO: O(N) ground-truth sum of 0 &lt;= x &lt; N divisible by a or b</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">wrong_prod_ab</span><span class="p">(</span><span class="n">N</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="c1"># TODO: Buggy formula subtracting (a * b) * tri(k // (a * b)) where k = max(0, N - 1)</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fast_lcm_ab</span><span class="p">(</span><span class="n">N</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">a</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="c1"># TODO: Correct O(1) inclusion-exclusion formula using L = lcm(a, b)</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+<span class="n">ce_4_6</span> <span class="o">=</span> <span class="kc">None</span>      <span class="c1"># TODO: first_counterexample on (a, b) = (4, 6)</span>
+<span class="n">ans_12_18</span> <span class="o">=</span> <span class="kc">None</span>   <span class="c1"># TODO: fast_lcm_ab(10**18, 12, 18)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell tag_check docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">assert</span> <span class="n">brute_ab</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"Please complete brute_ab, wrong_prod_ab, and fast_lcm_ab first."</span>
+<span class="k">assert</span> <span class="n">brute_ab</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span> <span class="o">==</span> <span class="mi">18</span><span class="p">,</span> <span class="s2">"Check strict upper bound x &lt; N in brute_ab (x = 12 must NOT be included when N = 12)."</span>
+<span class="k">assert</span> <span class="n">ce_4_6</span> <span class="o">==</span> <span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">30</span><span class="p">),</span> <span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"Expected minimal counterexample (13, 42, 30) on (4, 6), got </span><span class="si">{</span><span class="n">ce_4_6</span><span class="si">}</span><span class="s2">. "</span>
+    <span class="s2">"Note that x = 12 = lcm(4, 6) enters [0, N) at N = 13, while 4*6 = 24 misses it!"</span>
+<span class="p">)</span>
+<span class="k">for</span> <span class="n">n_test</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">150</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="n">fast_lcm_ab</span><span class="p">(</span><span class="n">n_test</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span> <span class="o">==</span> <span class="n">brute_ab</span><span class="p">(</span><span class="n">n_test</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="sa">f</span><span class="s2">"Mismatch at N=</span><span class="si">{</span><span class="n">n_test</span><span class="si">}</span><span class="s2"> for (4, 6)"</span>
+    <span class="k">assert</span> <span class="n">fast_lcm_ab</span><span class="p">(</span><span class="n">n_test</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">18</span><span class="p">)</span> <span class="o">==</span> <span class="n">brute_ab</span><span class="p">(</span><span class="n">n_test</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">18</span><span class="p">),</span> <span class="sa">f</span><span class="s2">"Mismatch at N=</span><span class="si">{</span><span class="n">n_test</span><span class="si">}</span><span class="s2"> for (12, 18)"</span>
+<span class="k">assert</span> <span class="n">ans_12_18</span> <span class="o">==</span> <span class="mi">55555555555555555944444444444444444</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Unexpected value at N=10^18: </span><span class="si">{</span><span class="n">ans_12_18</span><span class="si">}</span><span class="s2">"</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"PASS: Immediate Practice 1 verified! Minimal counterexample on (4, 6) ="</span><span class="p">,</span> <span class="n">ce_4_6</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Exact S_{12,18}(10^18) ="</span><span class="p">,</span> <span class="n">ans_12_18</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="stage-3-formalization-in-lean-4">
+<h2>4. Stage 3: Formalization in Lean 4<a class="headerlink" href="#stage-3-formalization-in-lean-4" title="Link to this heading">#</a></h2>
+<section id="tactic-division-of-labor-how-ring-and-omega-team-up">
+<h3>4.1 Tactic Division of Labor: How <code class="docutils literal notranslate"><span class="pre">ring</span></code> and <code class="docutils literal notranslate"><span class="pre">omega</span></code> Team Up<a class="headerlink" href="#tactic-division-of-labor-how-ring-and-omega-team-up" title="Link to this heading">#</a></h3>
+<p>Beginners formalizing elementary number theory in Lean 4 quickly hit a puzzle: <em>Why can neither <code class="docutils literal notranslate"><span class="pre">omega</span></code> nor <code class="docutils literal notranslate"><span class="pre">ring</span></code> alone prove <code class="docutils literal notranslate"><span class="pre">tri</span> <span class="pre">(k</span> <span class="pre">+</span> <span class="pre">1)</span> <span class="pre">=</span> <span class="pre">tri</span> <span class="pre">k</span> <span class="pre">+</span> <span class="pre">(k</span> <span class="pre">+</span> <span class="pre">1)</span></code>?</em> Because they inhabit <strong>complementary decidable fragments</strong>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Lean 4 Tactic</p></th>
+<th class="head text-left"><p>Decidable Domain (What It Solves Automatically)</p></th>
+<th class="head text-left"><p>Blind Spots (Where It Fails)</p></th>
+<th class="head text-left"><p>Week 01 Relay Pattern</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">ring</span></code></strong></p></td>
+<td class="text-left"><p>Arbitrary <strong>polynomial identities</strong> over commutative (semi)rings, e.g., <code class="docutils literal notranslate"><span class="pre">(k</span> <span class="pre">+</span> <span class="pre">1)</span> <span class="pre">*</span> <span class="pre">(k</span> <span class="pre">+</span> <span class="pre">2)</span> <span class="pre">=</span> <span class="pre">k</span> <span class="pre">*</span> <span class="pre">(k</span> <span class="pre">+</span> <span class="pre">1)</span> <span class="pre">+</span> <span class="pre">2</span> <span class="pre">*</span> <span class="pre">(k</span> <span class="pre">+</span> <span class="pre">1)</span></code></p></td>
+<td class="text-left"><p><strong>Blind to division <code class="docutils literal notranslate"><span class="pre">/</span></code>, modulo <code class="docutils literal notranslate"><span class="pre">%</span></code>, inequalities <code class="docutils literal notranslate"><span class="pre">≤</span></code></strong>, and truncated <code class="docutils literal notranslate"><span class="pre">Nat</span></code> subtraction <code class="docutils literal notranslate"><span class="pre">-</span></code></p></td>
+<td class="text-left"><p>First prove a division-free numerator identity <code class="docutils literal notranslate"><span class="pre">have</span> <span class="pre">h_poly</span> <span class="pre">:</span> <span class="pre">...</span> <span class="pre">:=</span> <span class="pre">by</span> <span class="pre">ring</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">omega</span></code></strong></p></td>
+<td class="text-left"><p><strong>Presburger linear arithmetic</strong> over <code class="docutils literal notranslate"><span class="pre">Nat</span></code>/<code class="docutils literal notranslate"><span class="pre">Int</span></code>: linear equations, inequalities, <code class="docutils literal notranslate"><span class="pre">Nat</span></code> truncated <code class="docutils literal notranslate"><span class="pre">-</span></code>, and <strong><code class="docutils literal notranslate"><span class="pre">/</span> <span class="pre">c</span></code>, <code class="docutils literal notranslate"><span class="pre">%</span> <span class="pre">c</span></code> by concrete constants</strong></p></td>
+<td class="text-left"><p><strong>Blind to nonlinear products</strong> (<code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">*</span> <span class="pre">(k</span> <span class="pre">+</span> <span class="pre">1)</span></code> and <code class="docutils literal notranslate"><span class="pre">(k</span> <span class="pre">+</span> <span class="pre">1)</span> <span class="pre">*</span> <span class="pre">(k</span> <span class="pre">+</span> <span class="pre">2)</span></code> look like unrelated opaque atoms!)</p></td>
+<td class="text-left"><p>After <code class="docutils literal notranslate"><span class="pre">rw</span> <span class="pre">[h_poly]</span></code>, <code class="docutils literal notranslate"><span class="pre">(A</span> <span class="pre">+</span> <span class="pre">2</span> <span class="pre">*</span> <span class="pre">B)</span> <span class="pre">/</span> <span class="pre">2</span> <span class="pre">=</span> <span class="pre">A</span> <span class="pre">/</span> <span class="pre">2</span> <span class="pre">+</span> <span class="pre">B</span></code> is linear in <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">:=</span> <span class="pre">k</span> <span class="pre">*</span> <span class="pre">(k</span> <span class="pre">+</span> <span class="pre">1)</span></code> and <code class="docutils literal notranslate"><span class="pre">B</span> <span class="pre">:=</span> <span class="pre">k</span> <span class="pre">+</span> <span class="pre">1</span></code>—<code class="docutils literal notranslate"><span class="pre">omega</span></code> closes it instantly!</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">induction</span></code></strong></p></td>
+<td class="text-left"><p>Reduces <span class="math notranslate nohighlight">\(\forall N \in \mathbb{N}\)</span> to base case <code class="docutils literal notranslate"><span class="pre">zero</span></code> and step <code class="docutils literal notranslate"><span class="pre">succ</span> <span class="pre">n</span> <span class="pre">ih</span></code></p></td>
+<td class="text-left"><p>Performs no arithmetic simplification on its own</p></td>
+<td class="text-left"><p>Connects <code class="docutils literal notranslate"><span class="pre">fastFormula_succ</span></code> to <code class="docutils literal notranslate"><span class="pre">bruteForce</span></code> in two lines</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">by_cases</span></code></strong></p></td>
+<td class="text-left"><p>Splits on a decidable proposition (e.g., <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">%</span> <span class="pre">3</span> <span class="pre">=</span> <span class="pre">0</span></code>), injecting the hypothesis into the local context</p></td>
+<td class="text-left"><p>Combine with <code class="docutils literal notranslate"><span class="pre">&lt;;&gt;</span></code> to build a clean <span class="math notranslate nohighlight">\(2 \times 2\)</span> divisibility truth table</p></td>
+<td class="text-left"><p>Splits <code class="docutils literal notranslate"><span class="pre">fastFormula_succ</span></code> into <span class="math notranslate nohighlight">\(4\)</span> branch-free <code class="docutils literal notranslate"><span class="pre">omega</span></code> goals</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<div><p><strong>Warning — Why Lemma 3 (<code class="docutils literal notranslate"><span class="pre">ie_no_underflow</span></code>) Is Mathematically Mandatory on <code class="docutils literal notranslate"><span class="pre">Nat</span></code>:</strong>
+Suppose <span class="math notranslate nohighlight">\(A' = A + n\)</span>, <span class="math notranslate nohighlight">\(B' = B + n\)</span>, and <span class="math notranslate nohighlight">\(C' = C + n\)</span> in <code class="docutils literal notranslate"><span class="pre">Nat</span></code>. Does <span class="math notranslate nohighlight">\(A' + B' - C' = (A + B - C) + n\)</span> follow? <strong>No!</strong> Take <span class="math notranslate nohighlight">\(A = 0, B = 0, C = 10, n = 6\)</span> in <code class="docutils literal notranslate"><span class="pre">Nat</span></code>: the left-hand side is <span class="math notranslate nohighlight">\((6 + 6 - 16)_{\mathbb{N}} = 0\)</span>, whereas the right-hand side is <span class="math notranslate nohighlight">\((0 + 0 - 10)_{\mathbb{N}} + 6 = 6 \neq 0\)</span>! You <em>must</em> supply <code class="docutils literal notranslate"><span class="pre">15</span> <span class="pre">*</span> <span class="pre">tri</span> <span class="pre">(k</span> <span class="pre">/</span> <span class="pre">15)</span> <span class="pre">≤</span> <span class="pre">3</span> <span class="pre">*</span> <span class="pre">tri</span> <span class="pre">(k</span> <span class="pre">/</span> <span class="pre">3)</span></code> to <code class="docutils literal notranslate"><span class="pre">omega</span></code> so it knows <code class="docutils literal notranslate"><span class="pre">Nat</span></code> subtraction never truncates.</p>
+</div></blockquote>
+</section>
+<section id="decoupled-architecture-worked-ring-omega-relay-structural-payoff">
+<h3>4.2 Decoupled Architecture, Worked <code class="docutils literal notranslate"><span class="pre">ring</span></code> + <code class="docutils literal notranslate"><span class="pre">omega</span></code> Relay &amp; Structural Payoff<a class="headerlink" href="#decoupled-architecture-worked-ring-omega-relay-structural-payoff" title="Link to this heading">#</a></h3>
+<p>Below is the exact decoupled specification/implementation header, a complete worked proof of <strong>Lemma 1 (<code class="docutils literal notranslate"><span class="pre">tri_succ</span></code>)</strong> demonstrating the <code class="docutils literal notranslate"><span class="pre">ring</span></code> <span class="math notranslate nohighlight">\(\to\)</span> <code class="docutils literal notranslate"><span class="pre">omega</span></code> relay, and the <strong>2-line structural payoff</strong> showing how once <code class="docutils literal notranslate"><span class="pre">pe1_impl_eq_spec</span></code> is established, the modulo-<span class="math notranslate nohighlight">\(15\)</span> block theorem <code class="docutils literal notranslate"><span class="pre">fastFormula_block15</span></code> transfers effortlessly from <code class="docutils literal notranslate"><span class="pre">bruteForce</span></code>:</p>
+<div class="highlight-lean notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib.Tactic.Ring</span>
+
+<span class="kn">namespace</span><span class="w"> </span><span class="n">PE001</span>
+
+<span class="c">/-</span><span class="cm">! ### 1. Specification Layer (Zero optimization — literal translation of PE 1) -/</span>
+<span class="kd">def</span><span class="w"> </span><span class="n">isMult3Or5</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Bool</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="bp">%</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">==</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span><span class="w"> </span><span class="bp">||</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="bp">%</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="bp">==</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span>
+
+<span class="kd">def</span><span class="w"> </span><span class="n">bruteForce</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Nat</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="mi">0</span><span class="w">     </span><span class="bp">=&gt;</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">bruteForce</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="o">(</span><span class="k">if</span><span class="w"> </span><span class="n">isMult3Or5</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span>
+
+<span class="c">/-</span><span class="cm">! ### 2. Implementation Layer (O(1) inclusion–exclusion formula, zero proof terms mixed in) -/</span>
+<span class="kd">def</span><span class="w"> </span><span class="n">tri</span><span class="w"> </span><span class="o">(</span><span class="n">k</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="n">k</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="n">k</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span>
+
+<span class="kd">def</span><span class="w"> </span><span class="n">fastFormula</span><span class="w"> </span><span class="o">(</span><span class="n">N</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="k">let</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">  </span><span class="mi">3</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">tri</span><span class="w"> </span><span class="o">(</span><span class="n">k</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">3</span><span class="o">)</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">tri</span><span class="w"> </span><span class="o">(</span><span class="n">k</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">5</span><span class="o">)</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">15</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">tri</span><span class="w"> </span><span class="o">(</span><span class="n">k</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">15</span><span class="o">)</span>
+
+<span class="c">/-</span><span class="cm">! ### 3. Worked Model Proof: Lemma 1 (`ring` + `omega` Relay) -/</span>
+<span class="kd">theorem</span><span class="w"> </span><span class="n">tri_succ</span><span class="w"> </span><span class="o">(</span><span class="n">k</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">tri</span><span class="w"> </span><span class="o">(</span><span class="n">k</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">tri</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="o">(</span><span class="n">k</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<span class="w">  </span><span class="n">unfold</span><span class="w"> </span><span class="n">tri</span>
+<span class="w">  </span><span class="c1">-- `ring` expands the division-free polynomial numerator:</span>
+<span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">h_poly</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="n">k</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="n">k</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="n">k</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="n">k</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">ring</span>
+<span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">h_poly</span><span class="o">]</span>
+<span class="w">  </span><span class="c1">-- Now the goal has the linear shape (A + 2 * B) / 2 = A / 2 + B, which `omega` decides!</span>
+<span class="w">  </span><span class="n">omega</span>
+</pre></div>
+</div>
+<blockquote>
+<div><p><strong>Tip — Structural Payoff of <code class="docutils literal notranslate"><span class="pre">pe1_impl_eq_spec</span></code> (Why Formal Equivalence Pays Dividends):</strong>
+Proving <code class="docutils literal notranslate"><span class="pre">fastFormula</span> <span class="pre">(15</span> <span class="pre">*</span> <span class="pre">(q</span> <span class="pre">+</span> <span class="pre">1))</span> <span class="pre">=</span> <span class="pre">fastFormula</span> <span class="pre">(15</span> <span class="pre">*</span> <span class="pre">q)</span> <span class="pre">+</span> <span class="pre">(105</span> <span class="pre">*</span> <span class="pre">q</span> <span class="pre">+</span> <span class="pre">45)</span></code> directly on <code class="docutils literal notranslate"><span class="pre">fastFormula</span></code> requires expanding <span class="math notranslate nohighlight">\(30\)</span> parity-and-remainder quadratic branches. Once <code class="docutils literal notranslate"><span class="pre">pe1_impl_eq_spec</span> <span class="pre">:</span> <span class="pre">∀</span> <span class="pre">N,</span> <span class="pre">fastFormula</span> <span class="pre">N</span> <span class="pre">=</span> <span class="pre">bruteForce</span> <span class="pre">N</span></code> is proved, you simply unfold <code class="docutils literal notranslate"><span class="pre">bruteForce</span></code> across the <span class="math notranslate nohighlight">\(15\)</span> concrete steps <span class="math notranslate nohighlight">\(15q, \dots, 15q + 14\)</span> (decided automatically by <code class="docutils literal notranslate"><span class="pre">omega</span></code>) and rewrite both sides via <code class="docutils literal notranslate"><span class="pre">rw</span> <span class="pre">[pe1_impl_eq_spec,</span> <span class="pre">pe1_impl_eq_spec]</span></code> in <strong>two lines</strong>!</p>
+</div></blockquote>
+</section>
+<section id="practice-2-zero-sorry">
+<h3>4.3 Practice 2: Zero-<code class="docutils literal notranslate"><span class="pre">sorry</span></code><a class="headerlink" href="#practice-2-zero-sorry" title="Link to this heading">#</a></h3>
+<p>Now put the complete Stage 3 pipeline together! In the exercise cell below, <code class="docutils literal notranslate"><span class="pre">PE001_LEAN_CODE</span></code> holds the pre-built boilerplate <code class="docutils literal notranslate"><span class="pre">PE001Scaffold</span></code> (<code class="docutils literal notranslate"><span class="pre">Spec</span></code> and <code class="docutils literal notranslate"><span class="pre">Impl</span></code> are already written—<strong>do not alter their definitions or import <code class="docutils literal notranslate"><span class="pre">Finset</span></code> summation lemmas</strong>).</p>
+<p>Paste the below template into <a class="reference external" href="https://live.lean-lang.org">live.lean-lang.org</a>, to replace all <strong>4 <code class="docutils literal notranslate"><span class="pre">sorry</span></code> placeholders</strong> with Lean 4.</p>
+<div class="cell tag_exercise docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">namespace</span> <span class="n">PE001Scaffold</span>
+
+<span class="o">/-!</span><span class="w"> </span>##<span class="w"> </span><span class="o">[</span>Pre-Built<span class="w"> </span>Spec<span class="w"> </span><span class="p">&amp;</span><span class="w"> </span>Impl<span class="w"> </span>—<span class="w"> </span>Do<span class="w"> </span>NOT<span class="w"> </span>modify<span class="w"> </span>definitions<span class="w"> </span>or<span class="w"> </span>theorem<span class="w"> </span>signatures<span class="o">]</span><span class="w"> </span>-/
+
+<span class="k">def</span><span class="w"> </span><span class="nf">isMult3Or5</span> <span class="p">(</span><span class="n">x</span> <span class="p">:</span> <span class="n">Nat</span><span class="p">)</span> <span class="p">:</span> <span class="n">Bool</span> <span class="o">:=</span>
+  <span class="p">(</span><span class="n">x</span> <span class="o">%</span> <span class="mi">3</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="o">||</span> <span class="p">(</span><span class="n">x</span> <span class="o">%</span> <span class="mi">5</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">bruteForce</span> <span class="p">:</span> <span class="n">Nat</span> <span class="err">→</span> <span class="n">Nat</span>
+  <span class="o">|</span> <span class="mi">0</span>     <span class="o">=&gt;</span> <span class="mi">0</span>
+  <span class="o">|</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">=&gt;</span> <span class="n">bruteForce</span> <span class="n">n</span> <span class="o">+</span> <span class="p">(</span><span class="k">if</span> <span class="n">isMult3Or5</span> <span class="n">n</span> <span class="n">then</span> <span class="n">n</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">tri</span> <span class="p">(</span><span class="n">k</span> <span class="p">:</span> <span class="n">Nat</span><span class="p">)</span> <span class="p">:</span> <span class="n">Nat</span> <span class="o">:=</span>
+  <span class="n">k</span> <span class="o">*</span> <span class="p">(</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fastFormula</span> <span class="p">(</span><span class="n">N</span> <span class="p">:</span> <span class="n">Nat</span><span class="p">)</span> <span class="p">:</span> <span class="n">Nat</span> <span class="o">:=</span>
+  <span class="n">let</span> <span class="n">k</span> <span class="o">:=</span> <span class="n">N</span> <span class="o">-</span> <span class="mi">1</span>
+  <span class="mi">3</span> <span class="o">*</span> <span class="n">tri</span> <span class="p">(</span><span class="n">k</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span> <span class="o">+</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">tri</span> <span class="p">(</span><span class="n">k</span> <span class="o">/</span> <span class="mi">5</span><span class="p">)</span> <span class="o">-</span> <span class="mi">15</span> <span class="o">*</span> <span class="n">tri</span> <span class="p">(</span><span class="n">k</span> <span class="o">/</span> <span class="mi">15</span><span class="p">)</span>
+
+<span class="o">/-!</span><span class="w"> </span>##<span class="w"> </span><span class="o">[</span>Student<span class="w"> </span>Proof<span class="w"> </span>Workspace<span class="w"> </span>—<span class="w"> </span>Eliminate<span class="w"> </span>all<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="sb">`</span>sorry<span class="sb">`</span>s<span class="w"> </span>below<span class="o">]</span><span class="w"> </span>-/
+
+<span class="o">--</span> <span class="n">Task</span> <span class="mi">1</span><span class="p">:</span> <span class="n">Combine</span> <span class="err">`</span><span class="n">ring</span><span class="err">`</span> <span class="p">(</span><span class="n">numerator</span> <span class="n">algebra</span><span class="p">)</span> <span class="k">with</span> <span class="err">`</span><span class="n">omega</span><span class="err">`</span> <span class="p">(</span><span class="n">division</span> <span class="n">by</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">theorem</span> <span class="n">tri_succ</span> <span class="p">(</span><span class="n">k</span> <span class="p">:</span> <span class="n">Nat</span><span class="p">)</span> <span class="p">:</span> <span class="n">tri</span> <span class="p">(</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">=</span> <span class="n">tri</span> <span class="n">k</span> <span class="o">+</span> <span class="p">(</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">:=</span> <span class="n">by</span>
+  <span class="n">sorry</span>
+
+<span class="o">--</span> <span class="n">Task</span> <span class="mi">2</span><span class="p">:</span> <span class="n">Prove</span> <span class="n">the</span> <span class="n">single</span><span class="o">-</span><span class="n">channel</span> <span class="n">floor</span><span class="o">-</span><span class="n">division</span> <span class="n">jump</span> <span class="n">law</span> <span class="n">across</span> <span class="n">the</span> <span class="mi">3</span> <span class="n">cases</span> <span class="ow">in</span> <span class="err">`</span><span class="n">h_div</span><span class="err">`</span>
+<span class="n">theorem</span> <span class="n">channel_step</span> <span class="p">(</span><span class="n">d</span> <span class="n">n</span> <span class="p">:</span> <span class="n">Nat</span><span class="p">)</span>
+    <span class="p">(</span><span class="n">h_div</span> <span class="p">:</span> <span class="p">(</span><span class="n">n</span> <span class="o">=</span> <span class="mi">0</span> <span class="err">∧</span> <span class="n">n</span> <span class="o">/</span> <span class="n">d</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">d</span><span class="p">)</span> <span class="err">∨</span>
+             <span class="p">(</span><span class="n">n</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="err">∧</span> <span class="n">n</span> <span class="o">%</span> <span class="n">d</span> <span class="o">=</span> <span class="mi">0</span> <span class="err">∧</span> <span class="n">n</span> <span class="o">/</span> <span class="n">d</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">d</span> <span class="o">+</span> <span class="mi">1</span> <span class="err">∧</span> <span class="n">d</span> <span class="o">*</span> <span class="p">((</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">d</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">=</span> <span class="n">n</span><span class="p">)</span> <span class="err">∨</span>
+             <span class="p">(</span><span class="n">n</span> <span class="o">%</span> <span class="n">d</span> <span class="err">≠</span> <span class="mi">0</span> <span class="err">∧</span> <span class="n">n</span> <span class="o">/</span> <span class="n">d</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">d</span><span class="p">))</span> <span class="p">:</span>
+    <span class="n">d</span> <span class="o">*</span> <span class="n">tri</span> <span class="p">(</span><span class="n">n</span> <span class="o">/</span> <span class="n">d</span><span class="p">)</span> <span class="o">=</span> <span class="n">d</span> <span class="o">*</span> <span class="n">tri</span> <span class="p">((</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">d</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="n">d</span> <span class="o">=</span> <span class="mi">0</span> <span class="n">then</span> <span class="n">n</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span> <span class="o">:=</span> <span class="n">by</span>
+  <span class="n">sorry</span>
+
+<span class="o">--</span> <span class="n">Task</span> <span class="mi">3</span><span class="p">:</span> <span class="n">Induct</span> <span class="n">on</span> <span class="err">`</span><span class="n">k</span><span class="err">`</span> <span class="n">using</span> <span class="err">`</span><span class="n">channel_step</span><span class="err">`</span> <span class="n">to</span> <span class="n">guard</span> <span class="err">`</span><span class="n">Nat</span><span class="err">`</span> <span class="n">subtraction</span> <span class="n">against</span> <span class="n">underflow</span>
+<span class="n">theorem</span> <span class="n">ie_no_underflow</span> <span class="p">(</span><span class="n">k</span> <span class="p">:</span> <span class="n">Nat</span><span class="p">)</span> <span class="p">:</span> <span class="mi">15</span> <span class="o">*</span> <span class="n">tri</span> <span class="p">(</span><span class="n">k</span> <span class="o">/</span> <span class="mi">15</span><span class="p">)</span> <span class="err">≤</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">tri</span> <span class="p">(</span><span class="n">k</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span> <span class="o">:=</span> <span class="n">by</span>
+  <span class="n">sorry</span>
+
+<span class="o">--</span> <span class="n">Task</span> <span class="mi">4</span><span class="p">:</span> <span class="n">Instantiate</span> <span class="n">channels</span> <span class="n">d</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">15</span> <span class="ow">and</span> <span class="n">split</span> <span class="n">on</span> <span class="err">`</span><span class="n">n</span> <span class="o">%</span> <span class="mi">3</span> <span class="o">=</span> <span class="mi">0</span><span class="err">`</span> <span class="ow">and</span> <span class="err">`</span><span class="n">n</span> <span class="o">%</span> <span class="mi">5</span> <span class="o">=</span> <span class="mi">0</span><span class="err">`</span>
+<span class="n">theorem</span> <span class="n">fastFormula_succ</span> <span class="p">(</span><span class="n">n</span> <span class="p">:</span> <span class="n">Nat</span><span class="p">)</span> <span class="p">:</span>
+    <span class="n">fastFormula</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">=</span> <span class="n">fastFormula</span> <span class="n">n</span> <span class="o">+</span> <span class="p">(</span><span class="k">if</span> <span class="n">isMult3Or5</span> <span class="n">n</span> <span class="n">then</span> <span class="n">n</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span> <span class="o">:=</span> <span class="n">by</span>
+  <span class="n">sorry</span>
+
+<span class="o">--</span> <span class="n">Top</span><span class="o">-</span><span class="n">level</span> <span class="n">theorem</span> <span class="p">(</span><span class="n">automatically</span> <span class="n">sorry</span><span class="o">-</span><span class="n">free</span> <span class="n">once</span> <span class="n">Tasks</span> <span class="mi">1</span><span class="o">-</span><span class="mi">4</span> <span class="n">are</span> <span class="n">complete</span><span class="o">!)</span>
+<span class="n">theorem</span> <span class="n">pe1_impl_eq_spec</span> <span class="p">(</span><span class="n">N</span> <span class="p">:</span> <span class="n">Nat</span><span class="p">)</span> <span class="p">:</span> <span class="n">fastFormula</span> <span class="n">N</span> <span class="o">=</span> <span class="n">bruteForce</span> <span class="n">N</span> <span class="o">:=</span> <span class="n">by</span>
+  <span class="n">induction</span> <span class="n">N</span> <span class="k">with</span>
+  <span class="o">|</span> <span class="n">zero</span> <span class="o">=&gt;</span> <span class="n">rfl</span>
+  <span class="o">|</span> <span class="n">succ</span> <span class="n">n</span> <span class="n">ih</span> <span class="o">=&gt;</span>
+    <span class="n">rw</span> <span class="p">[</span><span class="n">bruteForce</span><span class="p">,</span> <span class="n">fastFormula_succ</span><span class="p">,</span> <span class="n">ih</span><span class="p">]</span>
+
+<span class="c1">#print axioms pe1_impl_eq_spec</span>
+
+<span class="n">end</span> <span class="n">PE001Scaffold</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="frequent-pitfalls-week-01-summary">
+<h2>5. Frequent Pitfalls &amp; Week 01 Summary<a class="headerlink" href="#frequent-pitfalls-week-01-summary" title="Link to this heading">#</a></h2>
+<p><strong>Five Frequent Pitfalls to Avoid</strong></p>
+<ol class="arabic simple">
+<li><p><strong>Conflating Boolean <code class="docutils literal notranslate"><span class="pre">==</span></code> (<code class="docutils literal notranslate"><span class="pre">Bool</span></code>) with Propositional <code class="docutils literal notranslate"><span class="pre">=</span></code> (<code class="docutils literal notranslate"><span class="pre">Prop</span></code>) in Lean 4:</strong></p>
+<ul class="simple">
+<li><p>In <code class="docutils literal notranslate"><span class="pre">isMult3Or5</span></code>, <code class="docutils literal notranslate"><span class="pre">(x</span> <span class="pre">%</span> <span class="pre">3</span> <span class="pre">==</span> <span class="pre">0)</span> <span class="pre">||</span> <span class="pre">(x</span> <span class="pre">%</span> <span class="pre">5</span> <span class="pre">==</span> <span class="pre">0)</span></code> computes a <code class="docutils literal notranslate"><span class="pre">Bool</span></code> for fast <code class="docutils literal notranslate"><span class="pre">#eval</span></code> execution. Inside helper lemmas like <code class="docutils literal notranslate"><span class="pre">channel_step</span></code>, writing <code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">n</span> <span class="pre">%</span> <span class="pre">d</span> <span class="pre">=</span> <span class="pre">0</span> <span class="pre">then</span> <span class="pre">n</span> <span class="pre">else</span> <span class="pre">0</span></code> (<code class="docutils literal notranslate"><span class="pre">Prop</span></code> decidable <code class="docutils literal notranslate"><span class="pre">if</span></code>) lets <code class="docutils literal notranslate"><span class="pre">by_cases</span> <span class="pre">d3</span> <span class="pre">:</span> <span class="pre">n</span> <span class="pre">%</span> <span class="pre">3</span> <span class="pre">=</span> <span class="pre">0</span></code> and <code class="docutils literal notranslate"><span class="pre">simp</span> <span class="pre">[d3]</span></code> collapse branches directly without <code class="docutils literal notranslate"><span class="pre">Bool</span> <span class="pre">↔</span> <span class="pre">Prop</span></code> glue.</p></li>
+</ul>
+</li>
+<li><p><strong>Writing <span class="math notranslate nohighlight">\(a \cdot b\)</span> Instead of <span class="math notranslate nohighlight">\(\operatorname{lcm}(a, b)\)</span>:</strong></p>
+<ul class="simple">
+<li><p>Coprime divisors <span class="math notranslate nohighlight">\((3, 5)\)</span> disguise the difference between <span class="math notranslate nohighlight">\(a \cdot b\)</span> and <span class="math notranslate nohighlight">\(\operatorname{lcm}(a, b)\)</span>. As Immediate Practice 1 demonstrated on <span class="math notranslate nohighlight">\((4, 6)\)</span> at <span class="math notranslate nohighlight">\(N = 13\)</span>, the overlap channel is always governed by <span class="math notranslate nohighlight">\(\operatorname{lcm}(a, b)\)</span>.</p></li>
+</ul>
+</li>
+<li><p><strong>Applying Integer Cancellation to <code class="docutils literal notranslate"><span class="pre">Nat</span></code> Subtraction Without an Underflow Guard:</strong></p>
+<ul class="simple">
+<li><p>Without <code class="docutils literal notranslate"><span class="pre">ie_no_underflow</span></code> (<span class="math notranslate nohighlight">\(15 T_{\lfloor k/15 \rfloor} \le 3 T_{\lfloor k/3 \rfloor}\)</span>) in scope, <code class="docutils literal notranslate"><span class="pre">omega</span></code> rightly refuses to cancel <code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">*</span> <span class="pre">T_3</span> <span class="pre">+</span> <span class="pre">5</span> <span class="pre">*</span> <span class="pre">T_5</span> <span class="pre">-</span> <span class="pre">15</span> <span class="pre">*</span> <span class="pre">T_15</span></code>, because arbitrary <code class="docutils literal notranslate"><span class="pre">Nat</span></code> expressions truncate at zero.</p></li>
+</ul>
+</li>
+<li><p><strong>Feeding Variable Divisors <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">/</span> <span class="pre">d</span></code> Directly to <code class="docutils literal notranslate"><span class="pre">omega</span></code>:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">/</span> <span class="pre">d</span></code> with variable <code class="docutils literal notranslate"><span class="pre">d</span></code> lies outside linear Presburger arithmetic. Abstracting the three Euclidean division cases into <code class="docutils literal notranslate"><span class="pre">h_div</span></code> inside <code class="docutils literal notranslate"><span class="pre">channel_step</span></code> lets <code class="docutils literal notranslate"><span class="pre">(by</span> <span class="pre">omega)</span></code> discharge each concrete divisor <code class="docutils literal notranslate"><span class="pre">d</span> <span class="pre">=</span> <span class="pre">3,</span> <span class="pre">5,</span> <span class="pre">15</span></code> automatically when instantiated in <code class="docutils literal notranslate"><span class="pre">fastFormula_succ</span></code>.</p></li>
+</ul>
+</li>
+<li><p><strong>Running <code class="docutils literal notranslate"><span class="pre">#eval</span> <span class="pre">bruteForce</span></code> on Large Inputs:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">#eval</span> <span class="pre">fastFormula</span> <span class="pre">(10</span> <span class="pre">^</span> <span class="pre">15)</span></code> finishes in under a millisecond, whereas <code class="docutils literal notranslate"><span class="pre">#eval</span> <span class="pre">bruteForce</span> <span class="pre">(10</span> <span class="pre">^</span> <span class="pre">8)</span></code> will blow the Lean interpreter’s recursion stack.</p></li>
+</ul>
+</li>
+</ol>
+<p>In Week 01, our closed form required only first-order triangular numbers <span class="math notranslate nohighlight">\(T_k = \sum_{j=1}^k j\)</span>.</p>
+<ul class="simple">
+<li><p>Next week (<strong>Project Euler 6</strong>: <em>Sum Square Difference</em>), we move up to <span class="math notranslate nohighlight">\(\sum_{k=1}^n k^2\)</span> and <span class="math notranslate nohighlight">\(\sum_{k=1}^n k^3\)</span>: using finite-difference tables to conjecture higher-degree Faulhaber polynomials in Stage 1–2, and proving them by <code class="docutils literal notranslate"><span class="pre">Finset.range</span></code> induction in Lean 4 without touching <code class="docutils literal notranslate"><span class="pre">Mathlib</span></code>’s pre-built power-sum formulas.</p></li>
+</ul>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "sagemath"
+        },
+        kernelOptions: {
+            name: "sagemath",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'sagemath'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stage-pipeline-formalization">3-Stage Pipeline &amp; Formalization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#opening-project-euler-1-three-discrete-reefs">1. Opening: Project Euler 1 &amp; Three Discrete Reefs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stage-1-brute-force-data-mining">2. Stage 1: Brute-Force &amp; Data Mining</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#zero-optimization-specification-and-the-n-10-15-wall">2.1 Zero-Optimization Specification and the <span class="math notranslate nohighlight">\(N = 10^{15}\)</span> Wall</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#visualizing-the-modulo-15-staircase-two-empirical-signals">2.2 Visualizing the Modulo-15 Staircase &amp; Two Empirical Signals</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stage-2-pattern-recognition-trial-and-error-log-conjecture">3. Stage 2: Pattern Recognition, Trial-and-Error Log &amp; Conjecture</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lab-trial-and-error-log-hunting-counterexamples-before-proving-theorems">3.1 Lab Trial-and-Error Log: Hunting Counterexamples Before Proving Theorems</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#separating-algorithm-from-theorem-modular-three-lemma-blueprint">3.2 Separating Algorithm from Theorem: Modular Three-Lemma Blueprint</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#two-proof-routes-compared-stepwise-induction-vs-modulo-15-residue-splitting">3.3 Two Proof Routes Compared: Stepwise Induction vs. Modulo-15 Residue Splitting</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#practice-1-non-coprime-two-channel-inclusionexclusion">3.4 Practice 1: Non-Coprime Two-Channel Inclusion–Exclusion</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stage-3-formalization-in-lean-4">4. Stage 3: Formalization in Lean 4</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tactic-division-of-labor-how-ring-and-omega-team-up">4.1 Tactic Division of Labor: How <code class="docutils literal notranslate"><span class="pre">ring</span></code> and <code class="docutils literal notranslate"><span class="pre">omega</span></code> Team Up</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#decoupled-architecture-worked-ring-omega-relay-structural-payoff">4.2 Decoupled Architecture, Worked <code class="docutils literal notranslate"><span class="pre">ring</span></code> + <code class="docutils literal notranslate"><span class="pre">omega</span></code> Relay &amp; Structural Payoff</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#practice-2-zero-sorry">4.3 Practice 2: Zero-<code class="docutils literal notranslate"><span class="pre">sorry</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#frequent-pitfalls-week-01-summary">5. Frequent Pitfalls &amp; Week 01 Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Jonny, assisted by Tom
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
